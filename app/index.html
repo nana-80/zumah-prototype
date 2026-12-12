@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en-GH">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Zumah — your total services platform</title>
+    <meta name="description" content="Zumah connects households and businesses across Ghana with verified local service providers — plumbing, electrical, cleaning, catering, events and IT support.">
+    <meta name="theme-color" content="#12211d">
+    <meta name="color-scheme" content="light">
+
+    <link rel="icon" type="image/jpeg" sizes="32x32"
+      href="assets/images/brand/zumah-mark-32.jpg">
+    <link rel="apple-touch-icon" sizes="180x180"
+      href="assets/images/brand/zumah-mark-180.jpg">
+
+    <link rel="preload" as="font" type="font/woff2" crossorigin
+      href="assets/icons/fontawesome/webfonts/fa-solid-900.woff2">
+    <link rel="stylesheet" href="assets/icons/fontawesome/css/all.min.css">
+
+    <link rel="stylesheet" href="assets/css/tokens.css">
+    <link rel="stylesheet" href="assets/css/base.css">
+    <link rel="stylesheet" href="assets/css/components.css">
+    <link rel="stylesheet" href="assets/css/public.css">
+    <link rel="stylesheet" href="assets/css/account.css">
+    <link rel="stylesheet" href="assets/css/auth.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div id="app-header"></div>
+
+    <main id="main" tabindex="-1">
+      <div id="outlet">
+        <noscript>
+          <div class="container" style="padding-block: 4rem">
+            <h1>Zumah needs JavaScript</h1>
+            <p>
+              This prototype stores its demo directory in your browser, so the
+              listing pages cannot be rendered without JavaScript enabled.
+            </p>
+          </div>
+        </noscript>
+      </div>
+    </main>
+
+    <div id="app-footer"></div>
+
+    <script>
+      /* QA hook: keep the last few runtime errors in memory so headless checks
+         can read them instead of guessing from a blank page. Nothing leaves
+         the browser and nothing renders unless a probe asks for it. */
+      window.zumahErrors = [];
+      window.addEventListener('error', (event) => {
+        window.zumahErrors.push(`${event.message} @ ${event.filename}:${event.lineno}`);
+      });
+      window.addEventListener('unhandledrejection', (event) => {
+        window.zumahErrors.push(`unhandled rejection: ${event.reason}`);
+      });
+    </script>
+    <script type="module" src="assets/js/app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,107 @@
+﻿[
+    {
+        "file":  "app/assets/images/photos/gardening-service.jpg",
+        "source":  "wp-content/uploads/2026/06/IMG-20260617-WA0004.jpg",
+        "width":  1200,
+        "height":  800,
+        "bytes":  230102
+    },
+    {
+        "file":  "app/assets/images/photos/welding-service.jpg",
+        "source":  "wp-content/uploads/2025/10/FB_IMG_17600298537945554.jpg",
+        "width":  1200,
+        "height":  800,
+        "bytes":  47739
+    },
+    {
+        "file":  "app/assets/images/photos/ac-repair.jpg",
+        "source":  "wp-content/uploads/2026/06/images-23.jpeg",
+        "width":  1200,
+        "height":  800,
+        "bytes":  54268
+    },
+    {
+        "file":  "app/assets/images/photos/seamstress-studio.jpg",
+        "source":  "wp-content/uploads/2026/06/IMG-20260605-WA7385.jpg",
+        "width":  1200,
+        "height":  800,
+        "bytes":  104036
+    },
+    {
+        "file":  "app/assets/images/photos/cocktail-service.jpg",
+        "source":  "wp-content/uploads/2025/10/Shirley-Temple-BeMond-2.jpg",
+        "width":  1200,
+        "height":  800,
+        "bytes":  39952
+    },
+    {
+        "file":  "app/assets/images/photos/agency-team.jpg",
+        "source":  "wp-content/uploads/2026/04/IMG-20260423-WA0004.jpg",
+        "width":  1200,
+        "height":  800,
+        "bytes":  99068
+    },
+    {
+        "file":  "app/assets/images/photos/consultant-portrait.jpg",
+        "source":  "wp-content/uploads/2026/04/IMG-20260409-WA0000.jpg",
+        "width":  1200,
+        "height":  800,
+        "bytes":  92123
+    },
+    {
+        "file":  "app/assets/images/photos/chauffeur-car.jpg",
+        "source":  "wp-content/uploads/2026/05/Screenshot_20260509_134621.jpg",
+        "width":  1200,
+        "height":  800,
+        "bytes":  97059
+    },
+    {
+        "file":  "app/assets/images/photos/phone-repairs.jpg",
+        "source":  "wp-content/uploads/2026/11/IMG-20261130-WA0022.jpg",
+        "width":  1200,
+        "height":  800,
+        "bytes":  108861
+    },
+    {
+        "file":  "app/assets/images/photos/school-furniture.jpg",
+        "source":  "wp-content/uploads/2026/11/IMG-20261125-WA0009.jpg",
+        "width":  1200,
+        "height":  800,
+        "bytes":  75528
+    },
+    {
+        "file":  "app/assets/images/photos/event-drinks.jpg",
+        "source":  "wp-content/uploads/2026/04/Screenshot_20260323_193905.jpg",
+        "width":  1200,
+        "height":  800,
+        "bytes":  74296
+    },
+    {
+        "file":  "app/assets/images/photos/hero-gardening.jpg",
+        "source":  "wp-content/uploads/2026/06/IMG-20260617-WA0004.jpg",
+        "width":  1400,
+        "height":  1750,
+        "bytes":  333720
+    },
+    {
+        "file":  "app/assets/images/photos/hero-welding.jpg",
+        "source":  "wp-content/uploads/2025/10/FB_IMG_17600298537945554.jpg",
+        "width":  1400,
+        "height":  1050,
+        "bytes":  57252
+    },
+    {
+        "file":  "app/assets/images/photos/hero-ac-repair.jpg",
+        "source":  "wp-content/uploads/2026/06/images-23.jpeg",
+        "width":  1400,
+        "height":  1050,
+        "bytes":  61324
+    },
+    {
+        "file":  "app/assets/images/photos/auth-team.jpg",
+        "source":  "wp-content/uploads/2026/04/IMG-20260423-WA0004.jpg",
+        "width":  1200,
+        "height":  1500,
+        "bytes":  148884
+    }
+]

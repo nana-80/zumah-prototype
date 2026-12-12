@@ -1,0 +1,16 @@
+# Local reference material - the original WordPress backup.
+# Never served, never executed, never committed.
+reference/
+*.zip
+ZUMAH_MASTER_BUILD_PROMPT.md
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.vscode/
+
+# OS / editor noise
+Thumbs.db
+.DS_Store
+desktop.ini

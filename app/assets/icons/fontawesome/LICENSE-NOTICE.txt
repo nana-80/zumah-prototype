@@ -1,0 +1,38 @@
+Font Awesome Free 6.5.1 — attribution notice
+=============================================
+
+These files were copied unmodified from the client's own WordPress install
+(wp-content/themes/localdirectory-child/assets/fontawesome/) so the prototype
+makes no remote font requests.
+
+
+1. ICONS — Creative Commons Attribution 4.0 International (CC BY 4.0)
+   https://creativecommons.org/licenses/by/4.0/
+   Copyright Fonticons, Inc. (https://fontawesome.com)
+
+2. FONTS — SIL Open Font License, Version 1.1
+   https://scripts.sil.org/OFL
+   Copyright Fonticons, Inc.
+
+3. CODE (CSS) — MIT License
+   Copyright Fonticons, Inc.
+
+Attribution, as required by CC BY 4.0:
+
+   "Font Awesome Free 6.5.1 by @fontawesome — https://fontawesome.com
+    License — https://fontawesome.com/license/free"
+
+Bundled files:
+
+   css/all.min.css
+   css/v4-shims.min.css
+   webfonts/fa-solid-900.woff2
+   webfonts/fa-solid-900.ttf
+   webfonts/fa-regular-400.woff2
+   webfonts/fa-regular-400.ttf
+   webfonts/fa-brands-400.woff2
+   webfonts/fa-brands-400.ttf
+
+Nothing in this directory may be re-sold as an icon font, and the OFL fonts may
+not be redistributed under a different name. Full licence texts are available at
+the URLs above.

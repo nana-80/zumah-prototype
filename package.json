@@ -1,0 +1,19 @@
+{
+  "name": "zumah-prototype",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Zumah services directory — static prototype rebuilt from the zumah.net WordPress/Directorist export.",
+  "scripts": {
+    "start": "python -m http.server 8000 --directory app",
+    "test": "node tools/smoke.mjs && node tools/smoke-account.mjs && node tools/smoke-features.mjs",
+    "test:core": "node tools/smoke.mjs",
+    "test:account": "node tools/smoke-account.mjs",
+    "test:features": "node tools/smoke-features.mjs",
+    "fetch:stock": "node tools/fetch-stock.mjs",
+    "check": "node --check app/assets/js/app.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
