@@ -1,5 +1,6 @@
+import { presentationImages } from './photos.js';
 /* ==========================================================================
-   Zumah — deterministic artwork generator
+   Zumah, deterministic artwork generator
    Produces a tasteful inline SVG "photo" for any key, so cards never depend
    on a network request and every seeded record looks identical on every load.
    When real photography is present (listing.images[0]) callers use that instead.
@@ -8,14 +9,10 @@
 import { hashString, makeRng } from './util.js';
 
 const PALETTES = [
-  ['#12352c', '#1f6f5c', '#c9a24a'],
-  ['#101d19', '#2b5d4e', '#e4efe9'],
-  ['#243b34', '#4a7f6b', '#f6eeda'],
-  ['#1b2a3a', '#2f5f86', '#cdd9e2'],
-  ['#3a2130', '#8d3f5b', '#f4e6ec'],
-  ['#2a2418', '#7a5c14', '#f6eeda'],
-  ['#12211d', '#3f6f5c', '#b9c8b0'],
-  ['#26211b', '#6f5546', '#e8ded1'],
+  ['#1D1A4E', '#302B6B', '#EFEEF7'],
+  ['#151238', '#423D76', '#E9EBF0'],
+  ['#111111', '#1D1A4E', '#A7A2D4'],
+  ['#302B6B', '#5D5898', '#FFFFFF'],
 ];
 
 const SHAPES = ['rings', 'arcs', 'tiles', 'wave'];
@@ -108,7 +105,7 @@ function buildShape(shape, rng, width, height, mid, accent) {
 
 /** Resolve the best available image for a record. */
 export function imageFor(record, fallbackKey = 'zumah') {
-  const first = record && Array.isArray(record.images) ? record.images[0] : null;
+  const first = presentationImages(record)[0];
   if (first) return first;
   return artworkFor((record && record.id) || fallbackKey);
 }

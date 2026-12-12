@@ -1,5 +1,5 @@
 ﻿/* ==========================================================================
-   Zumah — deterministic demo dataset
+   Zumah, deterministic demo dataset
    Everything here is generated from fixed data plus a seeded PRNG, so the
    same build always produces byte-identical records. No network, no dates
    read from the clock, no randomness from Math.random().
@@ -17,7 +17,7 @@ import {
 import { makeRng, int, pick, slugify } from './util.js';
 import { AREA_COORDS, jitterCoords } from './geo.js';
 
-/** Frozen reference instant — the archive capture time of the source site. */
+/** Frozen reference instant, the archive capture time of the source site. */
 export const SEED_NOW = '2026-12-08T18:39:54Z';
 export const SEED_TIMESTAMP = Date.parse(SEED_NOW);
 export const CURRENCY = 'GHS';
@@ -32,7 +32,7 @@ const SETTINGS = {
   domain: 'zumah.net',
   tagline: 'Your total services platform',
   description:
-    'Zumah connects households and businesses across Ghana with verified local service providers — plumbing, electrical work, cleaning, catering, events, IT support and more.',
+    'Zumah connects households and businesses across Ghana with verified local service providers, plumbing, electrical work, cleaning, catering, events, IT support and more.',
   brand: {
     logo: 'assets/images/brand/zumah-logo.jpg',
     logoLarge: 'assets/images/brand/zumah-logo-large.jpg',
@@ -44,7 +44,7 @@ const SETTINGS = {
     favicon: 'assets/images/brand/zumah-mark-32.jpg',
     touchIcon: 'assets/images/brand/zumah-mark-180.jpg',
   },
-  /* Demo contact details only — deliberately non-routable placeholders. */
+  /* Demo contact details only, deliberately non-routable placeholders. */
   contact: {
     phone: '+233 24 000 0000',
     phoneDisplay: '024 000 0000',
@@ -737,7 +737,7 @@ function buildFaqs(local, context) {
 const SUMMARY_TEMPLATES = [
   '{title} handled by {provider} in {area}. {tagline}',
   '{title} for homes and offices in {area}, from {provider}.',
-  '{provider} covers {subLower} across {area} — {titleLower}.',
+  '{provider} covers {subLower} across {area}, {titleLower}.',
 ];
 
 const OPENERS = [

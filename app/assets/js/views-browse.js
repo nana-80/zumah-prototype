@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Zumah — browse / search view
+   Zumah, browse / search view
    Filter state is held entirely in the URL hash, so every result set is
    shareable, bookmarkable and survives a reload.
    ========================================================================== */
@@ -31,6 +31,8 @@ const PRICE_BUCKETS = [
   { value: 'quote', label: 'Quote on request' },
 ];
 
+// Preserve the panel through automatic query updates. Explicit Apply closes it.
+let reopenFilters = false;
 export function browseView(context) {
   const db = get();
   const query = context.query || {};
@@ -75,6 +77,7 @@ export function browseView(context) {
       </div>
 
       <div class="container browse-layout">
+        <button class="btn filter-toggle" type="button" aria-expanded="false" aria-controls="filters">Search and filters</button>
         <form class="filters" id="filters" role="search">
           <div class="filters__group">
             <label for="f-q">Keyword</label>
@@ -191,9 +194,24 @@ export function browseView(context) {
   `);
 
   const form = view.querySelector('#filters');
+  const toggle = view.querySelector('.filter-toggle');
+  if (reopenFilters || history.state?.filtersOpen) {
+    reopenFilters = false;
+    toggle.setAttribute('aria-expanded', 'true');
+    toggle.textContent = 'Close filters';
+  }
+  toggle.onclick = () => {
+    const open = toggle.getAttribute('aria-expanded') === 'true';
+    toggle.setAttribute('aria-expanded', String(!open));
+    toggle.textContent = open ? 'Search and filters' : 'Close filters';
+    history.replaceState({ ...history.state, filtersOpen: !open }, '');
+    if (!open) form.querySelector('input').focus({preventScroll:true});
+  };
   const sortSelect = view.querySelector('#f-sort');
 
   const apply = () => {
+    if (!form.isConnected) return;
+    reopenFilters = toggle.getAttribute('aria-expanded') === 'true';
     const params = new URLSearchParams();
     new FormData(form).forEach((value, key) => {
       if (!value) return;
@@ -208,6 +226,8 @@ export function browseView(context) {
 
   form.addEventListener('submit', (event) => {
     event.preventDefault();
+    toggle.setAttribute('aria-expanded', 'false');
+    history.replaceState({ ...history.state, filtersOpen: false }, '');
     apply();
   });
 

@@ -39,10 +39,10 @@
   transform: translateY(1px);
 }
 
-/* Primary: subtle top sheen, not glassmorphism. */
+/* Primary buttons */
 .btn--primary {
   --btn-bg: var(--emerald);
-  --btn-fg: #f6fbf7;
+  --btn-fg: #f6f7f9;
   --btn-line: var(--emerald-deep);
   background-image: var(--sheen);
   box-shadow: var(--shadow-sm);
@@ -181,7 +181,7 @@
 }
 
 .chip__remove:hover {
-  background: rgba(18, 33, 29, 0.12);
+  background: rgba(29, 26, 78, 0.12);
 }
 
 /* --- Panels --------------------------------------------------------------- */

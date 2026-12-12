@@ -1,5 +1,6 @@
+import { galleryImages } from './photos.js';
 /* ==========================================================================
-   Zumah — listing detail view
+   Zumah, listing detail view
    ========================================================================== */
 
 import { get, update } from './store.js';
@@ -60,13 +61,9 @@ export function listingView(context) {
     : null;
   const reviews = db.reviews.filter((item) => item.listingId === listing.id && item.status === 'published');
   const similar = similarListings(db.listings, listing, 3);
-  /* Gallery: real photographs first, then deterministic artwork so a listing
-     without photography still has a set to page through. */
-  const gallery = [];
-  (listing.images || []).forEach((src) => gallery.push({ src, real: true }));
-  for (let index = 0; gallery.length < 3; index += 1) {
-    gallery.push({ src: artworkFor(`${listing.id}:${index}`, { width: 1200, height: 800 }), real: false });
-  }
+  const gallery = galleryImages(listing).map(src => ({ src, real: !src.startsWith('data:image/svg+xml') }));
+  if (!gallery.length) gallery.push({ src: artworkFor(listing.id), real: false });
+
 
   const listingPoint = coordsFor(listing);
   const nearby = listingPoint
@@ -96,7 +93,7 @@ export function listingView(context) {
     location ? location.name : 'Ghana'
   )}${region ? `, ${esc(region.name)}` : ''}</span>
           <span class="badge badge--status">${icon('fa-tag')} ${esc(
-    listing.subcategory
+    listing.subcategory || listing.categoryName || 'Service'
   )}</span>
           ${listing.verified ? '<span class="badge badge--verified">Verified provider</span>' : ''}
         </div>
@@ -108,11 +105,11 @@ export function listingView(context) {
             .map(
               (image, index) => `
             <button class="gallery__item" type="button" data-gallery-index="${index}"
-              aria-label="Open photo ${index + 1} of ${gallery.length}">
+              aria-label="Open image ${index + 1} of ${gallery.length}">
               <img src="${esc(image.src)}" alt="${esc(
-                image.real ? `${listing.title} — photo ${index + 1}` : listing.title
+                image.real ? `${listing.title}, photo ${index + 1}` : listing.title
               )}" ${index === 0 ? '' : 'loading="lazy"'} width="1200" height="800">
-              ${index === 0 ? `<span class="gallery__count">${gallery.length} photos</span>` : ''}
+              ${index === 0 ? `<span class="gallery__count">${gallery.length} ${gallery.length === 1 ? 'image' : 'images'}</span>` : ''}
             </button>`
             )
             .join('')}
@@ -127,7 +124,7 @@ export function listingView(context) {
               .split('\n\n')
               .map((para) => `<p>${esc(para)}</p>`)
               .join('')}
-            <h3>What's included</h3>
+            ${listing.features?.length ? `<h3>What's included</h3>
             <ul class="check-list">
               ${listing.features
                 .map(
@@ -135,7 +132,7 @@ export function listingView(context) {
                     `<li>${icon('fa-circle-check')} ${esc(feature)}</li>`
                 )
                 .join('')}
-            </ul>
+            </ul>` : ''}
           </section>
 
           ${
@@ -202,7 +199,7 @@ export function listingView(context) {
     provider.responseMins || 0
   )} min</span>
                   <span class="badge badge--status">${icon('fa-calendar-check')} since ${
-    provider.since || '—'
+    provider.since || '–'
   }</span>
                 </div>
               </div>
@@ -255,7 +252,7 @@ export function listingView(context) {
             </button>
             <div id="contact-slot" class="contact-card__slot"></div>
             <ul class="contact-card__facts">
-              <li>${icon('fa-clock')} ${esc(provider.hours || 'Mon–Sat · 08:00–18:00')}</li>
+              <li>${icon('fa-clock')} ${esc(listing.hours || provider.hours || 'Mon–Sat · 08:00–18:00')}</li>
               <li>${icon('fa-location-dot')} ${esc(location ? location.name : 'Ghana')}</li>
               <li>${icon('fa-shield-halved')} Listed since ${formatDate(
                 listing.createdAt
@@ -356,6 +353,7 @@ export function listingView(context) {
          target="_blank" rel="noopener noreferrer">
         <i class="fa-brands fa-whatsapp" aria-hidden="true"></i> WhatsApp
       </a>
+      <a class="btn btn--ghost btn--block" href="#/provider/${esc(provider.slug || provider.id)}">View provider profile</a>
       <a class="btn btn--ghost btn--block" href="mailto:${esc(provider.email || '')}">
         ${icon('fa-envelope')} ${esc(provider.email || '')}
       </a>`;
@@ -420,7 +418,7 @@ export function listingView(context) {
               return;
             }
             closeModal();
-            toast('Thanks — the report has been logged.', 'success');
+            toast('Thanks, the report has been logged.', 'success');
             if (reason) reason.value = REPORT_REASONS[0];
           },
         },
@@ -514,7 +512,7 @@ function openLightbox(images, startIndex, title) {
           aria-label="Close photos">${icon('fa-xmark')}</button>
       </div>
       <div class="lightbox__stage">
-        <img data-lightbox-image alt="">
+        <img data-lightbox-image ${images.length === 1 ? 'data-single' : ''} alt="">
       </div>
       <div class="lightbox__nav">
         <button class="btn btn--ghost" type="button" data-lightbox-prev>
@@ -534,7 +532,7 @@ function openLightbox(images, startIndex, title) {
   const paint = () => {
     const entry = images[index];
     image.src = entry.src;
-    image.alt = `${title} — photo ${index + 1}`;
+    image.alt = `${title}, image ${index + 1}`;
     caption.textContent = `${title} · ${index + 1} of ${images.length}`;
   };
 
@@ -752,11 +750,11 @@ function bindListingActions(view, listing, provider, db) {
           affect the score.</p>
         <label class="field"><span>Rating</span>
           <select class="input" id="review-rating">
-            <option value="5">5 — excellent</option>
-            <option value="4">4 — good</option>
-            <option value="3">3 — fair</option>
-            <option value="2">2 — poor</option>
-            <option value="1">1 — bad</option>
+            <option value="5">5, excellent</option>
+            <option value="4">4, good</option>
+            <option value="3">3, fair</option>
+            <option value="2">2, poor</option>
+            <option value="1">1, bad</option>
           </select></label>
         <label class="field"><span>Your experience</span>
           <textarea class="input" id="review-body" rows="4" maxlength="600"></textarea>

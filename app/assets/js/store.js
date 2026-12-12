@@ -1,5 +1,6 @@
+import { presentationImages } from './photos.js';
 /* ==========================================================================
-   Zumah — persistence layer
+   Zumah, persistence layer
    Single source of truth for the demo database (localStorage, versioned).
    Reads return deep clones so callers cannot mutate stored state by accident;
    writes are validated, versioned and broadcast.
@@ -229,6 +230,8 @@ function migrate(db) {
   }
 
   next = mergeSeedContent(next);
+  const appearance = next.settings?.admin?.appearance;
+  if (String(appearance?.brandColor).toLowerCase() === '#1f6f5c') appearance.brandColor = '#1D1A4E';
 
   return isValidDatabase(next) ? next : null;
 }
@@ -271,6 +274,7 @@ export function init() {
 export function get() {
   if (!cache) init();
   const db = clone(cache);
+  for (const listing of db.listings) listing.images = presentationImages(listing);
   const scores = (rows) => ({
     reviewCount: rows.length,
     rating: rows.length ? Math.round(rows.reduce((sum, row) => sum + (Number(row.rating) || 0), 0) / rows.length * 10) / 10 : 0,
@@ -299,7 +303,7 @@ export function findBySlug(collection, slug) {
 /**
  * Apply a mutation. The callback receives a mutable draft and may return a
  * replacement database. Listeners fire only when the commit succeeded.
- * Returns { ok, reason?, db? } — never throws.
+ * Returns { ok, reason?, db? }, never throws.
  */
 export function update(mutator, meta = {}) {
   const draft = get();

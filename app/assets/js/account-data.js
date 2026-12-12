@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Zumah — account mutations
+   Zumah, account mutations
    One place for every write triggered from the customer/provider area, so
    capability and ownership checks cannot be skipped by a stray button.
    All money is integer cedis; all timestamps are ISO strings.
@@ -561,7 +561,8 @@ export function saveListing(input) {
   const provider = db.providers.find((item) => item.id === providerId);
 
   const publishNow = settings.general.autoPublish;
-  let status = existing
+  // Final submission of a saved draft follows the new-listing moderation policy.
+  let status = existing && existing.status !== 'draft'
     ? existing.status
     : publishNow
       ? 'published'
@@ -990,7 +991,7 @@ export function buyPlan({ planId, method, couponCode }) {
       kind: 'plan',
       planId,
       listingId: null,
-      description: `${plan.name} plan — monthly`,
+      description: `${plan.name} plan, monthly`,
       amount: priced.amount,
       listAmount: plan.price,
       discount: priced.discount,
@@ -1070,7 +1071,7 @@ export function buyFeatured({ listingId, method }) {
       kind: 'featured',
       planId: null,
       listingId,
-      description: `Featured placement — ${listing.title}`,
+      description: `Featured placement, ${listing.title}`,
       amount: settings.featuredFee,
       listAmount: settings.featuredFee,
       discount: 0,
@@ -1126,7 +1127,7 @@ export function simulateFailedPayment({ planId, method }) {
       kind: 'plan',
       planId,
       listingId: null,
-      description: `${plan.name} plan — monthly`,
+      description: `${plan.name} plan, monthly`,
       amount: plan.price,
       listAmount: plan.price,
       discount: 0,

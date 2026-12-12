@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Zumah — seeded extras
+   Zumah, seeded extras
    Everything the public directory needs in order to grow a customer area, a
    provider area and an admin console: content pages, custom field definitions,
    directory types, the settings schema (Directorist parity) and the request /
@@ -72,7 +72,7 @@ export const PAGES = [
     slug: 'terms',
     title: 'Terms of service',
     kind: 'legal',
-    summary: 'Placeholder terms for client and legal review — not a compliance claim.',
+    summary: 'Placeholder terms for client and legal review, not a compliance claim.',
     sections: [
       {
         heading: '1. Using the directory',
@@ -97,7 +97,7 @@ export const PAGES = [
     slug: 'privacy',
     title: 'Privacy policy',
     kind: 'legal',
-    summary: 'How the prototype handles data — and what production would require.',
+    summary: 'How the prototype handles data, and what production would require.',
     sections: [
       {
         heading: 'What is stored',
@@ -329,7 +329,7 @@ export const ADMIN_SETTINGS = {
     debugFlags: false,
     loginRedirect: '#/account',
     submissionConfirm:
-      'Thanks — your listing is in the moderation queue. We usually review within one working day.',
+      'Thanks, your listing is in the moderation queue. We usually review within one working day.',
   },
   listings: {
     defaultLayout: 'sidebar',
@@ -383,7 +383,7 @@ export const ADMIN_SETTINGS = {
     zoom: 11,
     country: 'GH',
     clustering: true,
-    markerColor: '#1f6f5c',
+    markerColor: '#1D1A4E',
     distanceUnit: 'km',
     manualFallback: true,
     showMapView: true,
@@ -394,7 +394,7 @@ export const ADMIN_SETTINGS = {
     featuredDays: 30,
     methods: ['momo', 'card', 'bank'],
     defaultMethod: 'momo',
-    bankTitle: 'Zumah Ltd — Stanbic Bank',
+    bankTitle: 'Zumah Ltd, Stanbic Bank',
     bankInstructions:
       'Transfer to account 0000000000 and use your order number as the reference. Demo only: no money moves.',
     currency: 'GHS',
@@ -423,7 +423,7 @@ export const ADMIN_SETTINGS = {
       {
         key: 'enquiry_received',
         subject: 'New enquiry from {{name}}',
-        body: 'You have a new enquiry about "{{title}}". Reply directly — never share passwords.',
+        body: 'You have a new enquiry about "{{title}}". Reply directly, never share passwords.',
       },
       {
         key: 'order_paid',
@@ -433,7 +433,7 @@ export const ADMIN_SETTINGS = {
     ],
   },
   appearance: {
-    brandColor: '#1f6f5c',
+    brandColor: '#1D1A4E',
     buttonStyle: 'solid',
     density: 'comfortable',
     showHeroArt: true,
@@ -448,7 +448,7 @@ export const ADMIN_SETTINGS = {
   },
   assistant: {
     enabled: true,
-    greeting: 'Hi — ask about a service, a price, or how Zumah works.',
+    greeting: 'Hi, ask about a service, a price, or how Zumah works.',
     showOnMobile: true,
     escalationEmail: 'support@zumah.example',
   },
@@ -1178,7 +1178,7 @@ export function buildExtra({ iso, providers, listings, users }) {
       readAt: row.status === 'new' ? null : iso(row.daysAgo, 14),
       reply:
         row.status === 'replied'
-          ? 'Thanks for the details — I can do that. I will confirm timing within the hour.'
+          ? 'Thanks for the details, I can do that. I will confirm timing within the hour.'
           : null,
       repliedAt: row.status === 'replied' ? iso(row.daysAgo - 0.4, 15) : null,
     };
@@ -1378,8 +1378,8 @@ export function buildExtra({ iso, providers, listings, users }) {
       listingId: listing ? listing.id : null,
       description:
         row.kind === 'plan'
-          ? 'Boost plan — monthly'
-          : `Featured placement — ${listing ? listing.title : 'listing'}`,
+          ? 'Boost plan, monthly'
+          : `Featured placement, ${listing ? listing.title : 'listing'}`,
       amount: row.amount,
       currency: 'GHS',
       couponCode: null,

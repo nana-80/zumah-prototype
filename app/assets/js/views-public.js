@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Zumah — remaining public pages
+   Zumah, remaining public pages
    Content pages, contact, pricing, offers, the service-request form, provider
    profiles and location detail. Everything reads from the same store.
    ========================================================================== */
@@ -304,7 +304,7 @@ export function requestView() {
             ${areas
               .map((area) => {
                 const region = db.locations.find((item) => item.id === area.parentId);
-                return `<option value="${esc(area.id)}">${esc(area.name)} — ${esc(
+                return `<option value="${esc(area.id)}">${esc(area.name)}, ${esc(
                   region ? region.name : ''
                 )}</option>`;
               })
@@ -346,7 +346,7 @@ export function requestView() {
       error.textContent = result.reason;
       return;
     }
-    toast('Request posted — matched providers can quote', 'success');
+    toast('Request posted, matched providers can quote', 'success');
     navigate('#/account/requests');
   });
 

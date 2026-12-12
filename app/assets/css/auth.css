@@ -5,7 +5,8 @@
    ========================================================================== */
 
 .auth {
-  min-height: calc(100vh - var(--header-h));
+  min-height: 100vh;
+  min-height: 100dvh;
   display: grid;
   grid-template-columns: minmax(18rem, 0.85fr) minmax(24rem, 1.15fr);
 }
@@ -18,22 +19,8 @@
   gap: var(--s-7);
   padding: clamp(2rem, 3vw + 1rem, 3.5rem);
   color: var(--ink-inverse);
-  background:
-    linear-gradient(180deg, rgba(16, 29, 25, 0.86) 0%, rgba(16, 29, 25, 0.72) 45%, rgba(16, 29, 25, 0.92) 100%),
-    radial-gradient(130% 90% at 0% 0%, rgba(31, 111, 92, 0.55) 0%, rgba(16, 29, 25, 0) 55%),
-    url('../images/photos/auth-team.jpg') center / cover no-repeat,
-    var(--paper-inverse);
+  background:var(--brand);
   overflow: hidden;
-}
-
-.auth__aside::after {
-  content: '';
-  position: absolute;
-  inset: auto -20% -45% auto;
-  width: 70%;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  border: 1px solid rgba(247, 244, 236, 0.1);
 }
 
 .auth__aside-brand {

@@ -1,5 +1,6 @@
+import { wireRail } from './navigation.js';
 /* ==========================================================================
-   Zumah — admin console
+   Zumah, admin console
    Separate application surface on the same datastore. Role-guarded to admin;
    every action writes through the store and appends an audit entry.
    ========================================================================== */
@@ -18,9 +19,9 @@ import {
 } from './views-account.js';
 import { setListingStatus, recalculateRating } from './account-data.js';
 import { ADMIN_SCHEMA } from './seed-extra.js';
-import { artworkFor } from './artwork.js';
+import { imageFor } from './artwork.js';
 
-const MODULES = [
+export const MODULES = [
   { key: 'overview', label: 'Overview', icon: 'fa-gauge-high' },
   { key: 'listings', label: 'Listings', icon: 'fa-rectangle-list' },
   { key: 'reviews', label: 'Reviews', icon: 'fa-star-half-stroke' },
@@ -108,6 +109,7 @@ export function adminView(context) {
     </div>
   `);
 
+  wireRail(node);
   const main = node.querySelector('#admin-main');
   const view = {
     overview: overviewTab,
@@ -147,7 +149,7 @@ function overviewTab() {
 
   const node = fromHtml(`
     <div class="stack">
-      ${adminHead('Overview', 'Everything derives from the store — no figure here is random.')}
+      ${adminHead('Overview', 'Review submissions and monitor directory activity.')}
       <div class="stat-grid">
         ${statCard('Published', byStatus('published'), `${byStatus('pending')} pending`, '#/admin/listings?status=published')}
         ${statCard('Pending review', byStatus('pending'), 'moderation queue', '#/admin/listings?status=pending')}
@@ -380,7 +382,7 @@ function reviewsTab() {
           .sort((a, b) => (a.createdAt < b.createdAt ? 1 : -1))
           .map(
             (review) => `<tr>
-              <td>${esc((db.listings.find((l) => l.id === review.listingId) || {}).title || '—')}</td>
+              <td>${esc((db.listings.find((l) => l.id === review.listingId) || {}).title || '–')}</td>
               <td>${esc(review.authorName)}</td>
               <td>${esc(String(review.rating))}/5</td>
               <td>${statusChip(review.status)}</td>
@@ -489,8 +491,8 @@ function reportsTab() {
           .map(
             (report) => `<tr>
               <td>${esc(report.listingTitle || report.listingId || 'Listing')}</td>
-              <td>${esc(report.reason || '—')}</td>
-              <td>${esc(report.note || '—')}</td>
+              <td>${esc(report.reason || '–')}</td>
+              <td>${esc(report.note || '–')}</td>
               <td>${statusChip(report.status)}</td>
               <td class="cluster">
                 ${
@@ -559,9 +561,9 @@ function claimsTab() {
           .sort((a, b) => (a.createdAt < b.createdAt ? 1 : -1))
           .map(
             (claim) => `<tr>
-              <td>${esc((db.listings.find((l) => l.id === claim.listingId) || {}).title || '—')}</td>
+              <td>${esc((db.listings.find((l) => l.id === claim.listingId) || {}).title || '–')}</td>
               <td>${esc(claim.claimantName)}<p class="muted">${esc(claim.relationship)}</p></td>
-              <td>${esc(claim.evidence || '—')}</td>
+              <td>${esc(claim.evidence || '–')}</td>
               <td>${statusChip(claim.status)}${claim.reason ? `<p class="muted">${esc(claim.reason)}</p>` : ''}</td>
               <td class="cluster">
                 ${
@@ -629,7 +631,7 @@ function verificationTab() {
           .sort((a, b) => (a.submittedAt < b.submittedAt ? 1 : -1))
           .map(
             (row) => `<tr>
-              <td>${esc((db.providers.find((p) => p.id === row.providerId) || {}).name || '—')}</td>
+              <td>${esc((db.providers.find((p) => p.id === row.providerId) || {}).name || '–')}</td>
               <td>${esc(row.kind)}</td>
               <td>${esc((row.documents || []).join(', '))}</td>
               <td>${statusChip(row.status)}${row.reason ? `<p class="muted">${esc(row.reason)}</p>` : ''}</td>
@@ -696,7 +698,7 @@ function categoriesTab() {
               <td>${esc(category.name)}</td>
               <td><code>${esc(category.slug)}</code></td>
               <td>${category.listingCount}</td>
-              <td>${(category.subcategories || []).map((sub) => esc(sub.name)).join(', ') || '—'}</td>
+              <td>${(category.subcategories || []).map((sub) => esc(sub.name)).join(', ') || '–'}</td>
             </tr>`
           ),
           'No categories.'
@@ -975,18 +977,18 @@ function mediaTab() {
   const db = get();
   const node = fromHtml(`
     <div class="stack">
-      ${adminHead('Media', 'Generated artwork and any uploaded assets. Providers only ever see their own.')}
+      ${adminHead('Media', 'Listing images across the directory. Providers only see their own media.')}
       <div class="media-grid">
         ${
           db.media.length
             ? db.media
                 .map(
                   (row) => `<figure class="media-card">
-                    <img src="${esc(artworkFor(row.seed || row.listingId))}" alt="${esc(
-                      row.alt
+                    <img src="${esc(imageFor(db.listings.find(item => item.id === row.listingId), row.seed || row.listingId))}" alt="${esc(
+                      (row.alt || '').replace(/ artwork$/, '')
                     )}" loading="lazy" width="320" height="200">
                     <figcaption>
-                      <strong>${esc(row.alt)}</strong>
+                      <strong>${esc((row.alt || '').replace(/ artwork$/, ''))}</strong>
                       <span class="muted">${esc(row.ownerId)} · ${esc(row.kind)}</span>
                     </figcaption>
                   </figure>`
@@ -1012,7 +1014,7 @@ function inboxTab() {
           .sort((a, b) => (a.createdAt < b.createdAt ? 1 : -1))
           .map(
             (row) => `<tr>
-              <td>${esc((db.listings.find((l) => l.id === row.listingId) || {}).title || '—')}</td>
+              <td>${esc((db.listings.find((l) => l.id === row.listingId) || {}).title || '–')}</td>
               <td>${esc(row.fromName)}<p class="muted">${esc(row.fromEmail)}</p></td>
               <td>${esc(row.subject)}</td>
               <td>${statusChip(row.status)}</td>
@@ -1289,7 +1291,7 @@ function contentTab() {
                 );
                 navigate('#/admin/content');
               } catch {
-                toast('Invalid JSON — nothing saved.', 'error');
+                toast('Invalid JSON, nothing saved.', 'error');
               }
             },
           },
@@ -1427,7 +1429,7 @@ function settingsTab() {
 
   const node = fromHtml(`
     <div class="stack">
-      ${adminHead('Settings', 'Generated from the Directorist-parity schema. Every control affects the public site, dashboards or a documented simulation.')}
+      ${adminHead('Settings', 'Manage the directory, listing forms and account options.')}
       <form data-settings>${groups}</form>
       <div class="wizard__foot">
         <span class="muted">Unsaved changes are discarded on navigation.</span>
@@ -1591,7 +1593,7 @@ function analyticsTab() {
         title: row.subject,
         body: `<p class="muted">From ${esc(row.from)} · to ${esc(row.to)}</p>
           <p>${esc(row.body)}</p>
-          <p class="muted">Nothing was actually emailed — this is the simulated outbox.</p>`,
+          <p class="muted">Nothing was actually emailed, this is the simulated outbox.</p>`,
         actions: [{ label: 'Close' }],
       });
     });
@@ -1662,7 +1664,7 @@ function toolsTab() {
   node.querySelector('[data-reset]').addEventListener('click', () => {
     openModal({
       title: 'Reset all demo data?',
-      body: '<p>This restores the seed and discards every local change — listings, settings, orders, the lot.</p>',
+      body: '<p>This restores the seed and discards every local change, listings, settings, orders, the lot.</p>',
       actions: [
         { label: 'Cancel' },
         {

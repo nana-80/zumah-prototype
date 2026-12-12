@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Zumah — misc views: prototype status, 404
+   Zumah, misc views: prototype status, 404
    ========================================================================== */
 
 import { get, stats } from './store.js';
@@ -29,7 +29,7 @@ const MILESTONES = [
     id: 'M3',
     title: 'Accounts: sign in, register, submit a listing',
     state: 'done',
-    note: 'Demo launcher, sign-in with show/hide, registration with optional provider onboarding, mocked session and role guards. Not security — see the warning on #/demo.',
+    note: 'Demo launcher, sign-in with show/hide, registration with optional provider onboarding, mocked session and role guards. Not security, see the warning on #/demo.',
   },
   {
     id: 'M4',
@@ -74,7 +74,7 @@ export function statusView() {
           <p class="eyebrow">${icon('fa-diagram-project')} Build status</p>
           <h1>Where this prototype stands</h1>
           <p class="page-head__meta">
-            Everything below is generated from the local seed database — no server, no network calls.
+            Everything below is generated from the local seed database, no server, no network calls.
           </p>
         </div>
       </div>
@@ -119,7 +119,7 @@ export function statusView() {
         <div class="panel">
           <h2 class="panel__title">Known deviations from the source site</h2>
           <ul class="check-list check-list--muted">
-            <li>"Similar Properties" is relabelled "Similar services" — the source reused a property template.</li>
+            <li>"Similar Properties" is relabelled "Similar services", the source reused a property template.</li>
             <li>No stock photography ships yet; every image is a deterministic SVG so nothing 404s.</li>
             <li>Phone numbers and email addresses are non-routable placeholders.</li>
             <li>Google Maps and the remote review API from the WordPress build are intentionally absent.</li>

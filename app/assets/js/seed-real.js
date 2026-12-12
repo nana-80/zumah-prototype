@@ -1,10 +1,10 @@
 /* ==========================================================================
-   Zumah — real directory content
+   Zumah, real directory content
    The businesses here are the ones actually listed on zumah.net (titles
    recovered from the client's own export). Copy is written for the prototype;
    phone numbers stay synthetic and no real contact details, prices or ratings
    from the live site are reproduced. Photographs are the client's own uploads
-   — see docs/assets.md.
+  , see docs/assets.md.
    ========================================================================== */
 
 export const REAL_PROVIDERS = [
@@ -575,7 +575,7 @@ export const REAL_LISTINGS = [
     summary:
       'Lawn cut, edges trimmed, hedges shaped, and every bag of waste taken away the same day.',
     description:
-      'A weekly or fortnightly visit that keeps a compound looking cared for rather than rescued. The crew cuts and edges the lawn, shapes the hedges, clears the beds and rakes up, then takes the waste away — nothing is left in a corner for you to deal with.\n\nOne-off tidy-ups are available if the garden has been left for a while.',
+      'A weekly or fortnightly visit that keeps a compound looking cared for rather than rescued. The crew cuts and edges the lawn, shapes the hedges, clears the beds and rakes up, then takes the waste away, nothing is left in a corner for you to deal with.\n\nOne-off tidy-ups are available if the garden has been left for a while.',
     features: [
       'Waste removed the same day',
       'Fortnightly or weekly contracts',

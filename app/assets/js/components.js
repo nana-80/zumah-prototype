@@ -1,10 +1,11 @@
+import { wireHeader } from './navigation.js';
 /* ==========================================================================
-   Zumah — shared UI components
+   Zumah, shared UI components
    Every function returns a real DOM element; no global state.
    ========================================================================== */
 
 import { el, esc, money, initials, uid } from './util.js';
-import { artworkFor } from './artwork.js';
+import { imageFor } from './artwork.js';
 import { formatDistance } from './geo.js';
 import { currentUser, unreadCount, signOut } from './auth.js';
 import { update } from './store.js';
@@ -66,9 +67,7 @@ export function avatar(name, size = 40) {
  * @param {object} context { category, provider, locationLabel, providersById }
  */
 export function listingCard(listing, context = {}) {
-  const image = listing.images && listing.images[0]
-    ? listing.images[0]
-    : artworkFor(listing.id);
+  const image = imageFor(listing);
   const category = context.category || { name: listing.categoryName };
   const place = context.locationLabel || '';
   const distance = Number.isFinite(context.distanceKm)
@@ -81,7 +80,7 @@ export function listingCard(listing, context = {}) {
   return fromHtml(`
     <article class="listing-card">
       <div class="listing-card__media">
-        <img src="${esc(image)}" alt="" loading="lazy" width="640" height="400">
+        <img src="${esc(image)}" alt="${esc(listing.title)}" loading="lazy" width="640" height="400">
         <div class="listing-card__flags">${flags.join('')}</div>
       </div>
       <div class="listing-card__body">
@@ -170,7 +169,7 @@ export function toast(message, tone = 'info') {
 
 /* --- Chrome --------------------------------------------------------------- */
 
-export function siteHeader(db) {
+export function siteHeader(db, tabs, modules) {
   const settings = db.settings;
   const user = currentUser();
   const unread = user ? unreadCount(user.id) : 0;
@@ -212,8 +211,8 @@ export function siteHeader(db) {
   const node = fromHtml(`
     <header class="site-header" id="site-header">
       <div class="container site-header__inner">
-        <a class="brand" href="#/" aria-label="${esc(settings.siteName)} — home">
-          <img class="brand__wordmark" src="${esc(
+        <a class="brand" href="#/" aria-label="${esc(settings.siteName)}, home">
+          <i class="fa-solid fa-house compact-home" aria-hidden="true"></i><img class="brand__wordmark" src="${esc(
             settings.brand.wordmarkCompactInk
           )}" alt="${esc(settings.siteName)}" width="599" height="163">
         </a>
@@ -228,70 +227,11 @@ export function siteHeader(db) {
     </header>
   `);
 
-  const toggle = node.querySelector('.nav-toggle');
-  const nav = node.querySelector('#site-nav');
-  toggle.addEventListener('click', () => {
-    const open = nav.classList.toggle('is-open');
-    toggle.setAttribute('aria-expanded', String(open));
+  wireHeader(node, user, tabs, modules, unread, () => {
+    signOut();
+    toast('Signed out', 'info');
+    location.hash = '#/';
   });
-  nav.addEventListener('click', (event) => {
-    if (!event.target.closest('a')) return;
-    nav.classList.remove('is-open');
-    toggle.setAttribute('aria-expanded', 'false');
-  });
-
-  const trigger = node.querySelector('.account-menu__trigger');
-  const menu = node.querySelector('.account-menu__list');
-  if (trigger && menu) {
-    const close = () => {
-      menu.hidden = true;
-      trigger.setAttribute('aria-expanded', 'false');
-      document.removeEventListener('click', onOutside, true);
-    };
-    const open = () => {
-      menu.hidden = false;
-      trigger.setAttribute('aria-expanded', 'true');
-      /* Defer the outside-click guard so the click that opens it cannot also
-         close it in the same event turn. */
-      setTimeout(() => document.addEventListener('click', onOutside, true), 0);
-      menu.querySelector('a, button')?.focus();
-    };
-    const onOutside = (event) => {
-      if (!node.contains(event.target)) close();
-    };
-    trigger.addEventListener('click', (event) => {
-      event.stopPropagation();
-      if (menu.hidden) open();
-      else close();
-    });
-    /* Selecting any item — link or sign-out button — collapses the menu. */
-    menu.addEventListener('click', () => close());
-    menu.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape') {
-        close();
-        trigger.focus();
-      }
-    });
-    /* Route changes rebuild the body, not the header: collapse explicitly so
-       the menu never stays pinned open after navigation. */
-    window.addEventListener('zumah:route', close);
-    node.querySelector('[data-sign-out]')?.addEventListener('click', () => {
-      signOut();
-      toast('Signed out', 'info');
-      location.hash = '#/';
-    });
-  }
-
-  /* The mobile drawer behaves the same way: it must close after navigating. */
-  const closeNav = () => {
-    nav.classList.remove('is-open');
-    toggle.setAttribute('aria-expanded', 'false');
-  };
-  window.addEventListener('zumah:route', closeNav);
-
-  const onScroll = () => node.classList.toggle('is-stuck', window.scrollY > 8);
-  window.addEventListener('scroll', onScroll, { passive: true });
-  onScroll();
   return node;
 }
 
@@ -340,7 +280,7 @@ export function siteFooter(db) {
               </div>
               <label class="checkline checkline--tiny">
                 <input type="checkbox" name="consent" required>
-                <span>I agree to occasional emails. Demo only — unsubscribe any time.</span>
+                <span>I agree to occasional emails. Demo only, unsubscribe any time.</span>
               </label>
               <p class="newsletter__status" role="status" aria-live="polite"></p>
             </form>
@@ -449,7 +389,7 @@ export function siteFooter(db) {
     });
     status.dataset.tone = result.ok ? 'success' : 'error';
     status.textContent = result.ok
-      ? 'Added. Demo only — nothing was emailed.'
+      ? 'Added. Demo only, nothing was emailed.'
       : 'Could not save the subscription (storage full).';
     if (result.ok) form.reset();
   });
@@ -461,7 +401,7 @@ export function siteFooter(db) {
       body: `<p>This build sets no cookies. Local storage holds your demo data and session.
         You can also switch off the anonymous local usage events that feed provider analytics.</p>
         <label class="checkline"><input type="checkbox" checked disabled>
-          <span>Essential storage — required for the demo to work</span></label>
+          <span>Essential storage, required for the demo to work</span></label>
         <label class="checkline"><input type="checkbox" id="cookie-analytics">
           <span>Local usage events for provider analytics (no network)</span></label>`,
       actions: [

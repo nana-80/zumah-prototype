@@ -1,10 +1,10 @@
 /* ==========================================================================
-   Zumah — public views
+   Zumah, public views
    Each view reads the current database and returns a DOM node.
    ========================================================================== */
 
 import { get } from './store.js';
-import { artworkFor } from './artwork.js';
+import { imageFor } from './artwork.js';
 import { esc, number } from './util.js';
 import { fromHtml, icon, listingCard } from './components.js';
 import { catalogueStats, sortListings } from './query.js';
@@ -41,7 +41,7 @@ function allLocationsOption(db, selected = '') {
           (area) =>
             `<option value="${esc(area.id)}"${
               area.id === selected ? ' selected' : ''
-            }>— ${esc(area.name)}</option>`
+            }>– ${esc(area.name)}</option>`
         )
         .join('')}`;
     })
@@ -84,7 +84,7 @@ export function locationSelectOptions(db, selected = '') {
           (area) =>
             `<option value="${esc(area.id)}"${
               area.id === selected ? ' selected' : ''
-            }>— ${esc(area.name)}</option>`
+            }>– ${esc(area.name)}</option>`
         )
         .join('')}`;
     })
@@ -115,7 +115,8 @@ function renderGrid(container, listings, db) {
 
 export function homeView() {
   const db = get();
-  const { settings, categories, listings } = db;
+  const { settings, categories } = db;
+  const listings = db.listings.filter(item => item.status === 'published');
   const stats = catalogueStats(db);
 
   const featured = sortListings(
@@ -128,31 +129,16 @@ export function homeView() {
     .sort((a, b) => b.listingCount - a.listingCount || a.sort - b.sort)
     .slice(0, 8);
 
-  const heroArt = artworkFor('zumah-hero', { width: 1600, height: 900 });
-  const heroPhotos = [
-    {
-      src: 'assets/images/photos/hero-gardening.jpg',
-      label: 'Gardening crew, East Legon',
-      tall: true,
-    },
-    {
-      src: 'assets/images/photos/hero-welding.jpg',
-      label: 'Welding workshop, Accra',
-      tall: false,
-    },
-    {
-      src: 'assets/images/photos/hero-ac-repair.jpg',
-      label: 'AC servicing, Accra',
-      tall: false,
-    },
-  ];
+  const categoryImage = category => {
+    const sample = listings.find(item => item.categoryId === category.id && item.images?.[0]?.startsWith('assets/images/photos/'));
+    return sample ? `<img src="${esc(imageFor(sample))}" alt="" loading="lazy" width="320" height="185">`
+      : `<span class="category-tile__icon">${icon(category.icon)}</span>`;
+  };
   const popularQueries = ['AC servicing', 'Plumber', 'Braiding', 'Catering', 'Welding', 'Tutoring'];
 
   const view = fromHtml(`
     <div class="view view--home">
       <section class="hero">
-        <img class="hero__art" src="${heroArt}" alt="" width="1600" height="900">
-        <div class="hero__scrim"></div>
         <div class="container">
           <div class="hero__grid">
             <div class="hero__inner">
@@ -199,18 +185,11 @@ export function homeView() {
               </div>
             </div>
 
-            <div class="hero__mosaic" aria-label="Recent work from Zumah providers">
-              ${heroPhotos
-                .map(
-                  (photo, index) => `
-                <figure class="hero__tile${photo.tall ? ' hero__tile--tall' : ''}"
-                  style="--tile-delay:${index * 140}ms">
-                  <img src="${esc(photo.src)}" alt="${esc(photo.label)}"
-                    width="1400" height="${photo.tall ? 1750 : 1050}">
-                  <figcaption>${esc(photo.label)}</figcaption>
-                </figure>`
-                )
-                .join('')}
+            <div class="hero__mosaic">
+              <figure class="hero__tile">
+                <img src="assets/images/photos/hero-installer.webp" fetchpriority="high"
+                  alt="Technician fitting a wall-mounted air conditioner" width="1200" height="800">
+              </figure>
             </div>
           </div>
         </div>
@@ -234,7 +213,7 @@ export function homeView() {
               .map(
                 (category) => `
               <a class="category-tile" href="#/category/${esc(category.slug)}">
-                <span class="category-tile__icon">${icon(category.icon)}</span>
+                ${categoryImage(category)}
                 <span class="category-tile__body">
                   <strong>${esc(category.name)}</strong>
                   <small>${category.listingCount} ${

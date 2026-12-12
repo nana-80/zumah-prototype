@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Zumah — application bootstrap
+   Zumah, application bootstrap
    Boots the store, mounts the shell, registers routes and starts the router.
    ========================================================================== */
 
@@ -17,11 +17,11 @@ import {
 import { listingView } from './views-listing.js';
 import { notFoundView, statusView } from './views-misc.js';
 import { demoView, signInView, registerView } from './views-auth.js';
-import { accountView } from './views-account.js';
+import { accountView, visibleTabs } from './views-account.js';
 import { wizardView } from './views-wizard.js';
-import { adminView } from './views-admin.js';
+import { adminView, MODULES } from './views-admin.js';
 import { mountAssistant } from './assistant.js';
-import { signInAs } from './auth.js';
+import { signInAs, currentUser, refreshSession } from './auth.js';
 import {
   contentPageView,
   contactView,
@@ -37,7 +37,7 @@ const headerSlot = document.getElementById('app-header');
 const footerSlot = document.getElementById('app-footer');
 
 if (!outlet) {
-  throw new Error('[zumah] missing #outlet — check index.html');
+  throw new Error('[zumah] missing #outlet, check index.html');
 }
 
 /* --- Boot ----------------------------------------------------------------- */
@@ -56,11 +56,17 @@ if (bootQuery.has('as')) {
 
 /* --- Shell ---------------------------------------------------------------- */
 
+let lastFooter;
 function mountChrome(currentDb) {
+  headerSlot.firstElementChild?.dispose();
   headerSlot.innerHTML = '';
-  footerSlot.innerHTML = '';
-  headerSlot.append(siteHeader(currentDb));
-  footerSlot.append(siteFooter(currentDb));
+  headerSlot.append(siteHeader(currentDb, visibleTabs(currentUser()), MODULES));
+  // Keep the newsletter form and its live feedback during unrelated writes.
+  const footerState = JSON.stringify([currentDb.settings, currentDb.categories, currentDb.pages]);
+  if (footerState !== lastFooter) {
+    footerSlot.replaceChildren(siteFooter(currentDb));
+    lastFooter = footerState;
+  }
   applyTheme(currentDb);
 }
 
@@ -110,7 +116,8 @@ setNotFound(notFoundView);
 /* --- Reactivity ----------------------------------------------------------- */
 
 /* Any committed write re-renders the current route so counters stay honest. */
-subscribe(() => {
+subscribe(({ db: next }) => {
+  mountChrome(next);
   render(outlet);
 });
 
@@ -122,6 +129,7 @@ window.addEventListener('zumah:session', () => {
 
 /* Another tab moved the data or the session along; adopt it. */
 window.addEventListener('storage', (event) => {
+  if (event.key === 'zumah:v1:session') refreshSession();
   if (event.key !== 'zumah:v1' && event.key !== 'zumah:v1:session') return;
   mountChrome(init().db);
   render(outlet);
@@ -131,6 +139,7 @@ window.addEventListener('storage', (event) => {
 
 document.addEventListener('keydown', (event) => {
   if (event.key !== '/' || event.metaKey || event.ctrlKey) return;
+  if (document.querySelector('dialog[open]')) return;
   const tag = (event.target.tagName || '').toLowerCase();
   if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
   const search = document.getElementById('hero-q') || document.getElementById('f-q');
@@ -245,7 +254,8 @@ if (new URLSearchParams(window.location.search).has('probe')) {
         let ancestor = header.parentElement;
         while (ancestor) {
           const style = getComputedStyle(ancestor);
-          const tag = ancestor.tagName.toLowerCase() + (ancestor.id ? `#${ancestor.id}` : '');
+          if (document.querySelector('dialog[open]')) return;
+  const tag = ancestor.tagName.toLowerCase() + (ancestor.id ? `#${ancestor.id}` : '');
           lines.push(
             `up <${tag}> overflow=${style.overflowX}/${style.overflowY} contain=${style.contain} transform=${style.transform === 'none' ? 'none' : 'set'}`
           );

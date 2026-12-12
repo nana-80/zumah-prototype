@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Zumah — taxonomy views: category index, single category, locations
+   Zumah, taxonomy views: category index, single category, locations
    ========================================================================== */
 
 import { get } from './store.js';

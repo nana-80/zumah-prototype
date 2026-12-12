@@ -1,12 +1,13 @@
+import { wireRail } from './navigation.js';
 /* ==========================================================================
-   Zumah — customer and provider dashboard
+   Zumah, customer and provider dashboard
    One shell, tabs filtered by role and by the admin "hidden tabs" setting.
    Every card links to the filtered list underneath it.
    ========================================================================== */
 
 import { esc, money, formatDate, timeAgo, truncate, number } from './util.js';
 import { fromHtml, icon, emptyState, toast, openModal, closeModal } from './components.js';
-import { artworkFor } from './artwork.js';
+import { imageFor } from './artwork.js';
 import { get, update } from './store.js';
 import { currentUser, currentProvider, requireSignIn } from './auth.js';
 import { restrictedView } from './views-auth.js';
@@ -77,7 +78,14 @@ export function visibleTabs(user) {
 /* --- Small presentational helpers ----------------------------------------- */
 
 export function statCard(label, value, note, href) {
+  const glyph = [
+    [/pending|awaiting/i, 'clock'], [/user/i, 'user'], [/notice/i, 'bell'],
+    [/report/i, 'flag'], [/revenue|order|fee|ledger/i, 'credit-card'],
+    [/view|analytics/i, 'eye'], [/booking/i, 'calendar-check'],
+    [/enquir|request|contact/i, 'envelope'], [/saved/i, 'bookmark']
+  ].find(([pattern]) => pattern.test(label))?.[1] || 'rectangle-list';
   const body = `
+    <span class="metric-icon"><i class="fa-regular fa-${glyph}" aria-hidden="true"></i></span>
     <p class="stat__label">${esc(label)}</p>
     <p class="stat__value">${esc(String(value))}</p>
     ${note ? `<p class="stat__note">${esc(note)}</p>` : ''}`;
@@ -116,12 +124,15 @@ export function statusChip(status) {
 export function dashTable(headers, rows, emptyText) {
   if (!rows.length) return `<p class="table-empty">${esc(emptyText)}</p>`;
   return `
-    <div class="table-wrap">
+    <div class="table-wrap" tabindex="0" role="region" aria-label="${esc(headers.join(', '))}">
       <table class="table">
         <thead><tr>${headers
           .map((head) => `<th scope="col">${esc(head)}</th>`)
           .join('')}</tr></thead>
-        <tbody>${rows.join('')}</tbody>
+        <tbody>${rows.map(row => {
+          let column = 0;
+          return row.replace(/<td(?=[ >])/g, () => `<td data-label="${esc(headers[column++] || '')}"`);
+        }).join('')}</tbody>
       </table>
     </div>`;
 }
@@ -171,6 +182,7 @@ export function accountView(context) {
     </div>
   `);
 
+  wireRail(node);
   const main = node.querySelector('#dash-main');
   const render = (child) => {
     main.innerHTML = '';
@@ -265,7 +277,7 @@ function overviewTab(user) {
             <td>${esc(formatDate(item.updatedAt))}</td>
           </tr>`
         ),
-        'No listings yet — the wizard takes about two minutes.'
+        'No listings yet, the wizard takes about two minutes.'
       )
     : dashTable(
         ['Request', 'Category', 'Status', 'Created'],
@@ -287,13 +299,13 @@ function overviewTab(user) {
           <h1>Overview</h1>
           <p class="page__lead">${esc(
             isProvider
-              ? 'Everything tied to your listings, leads and money, derived from the store.'
+              ? 'Manage your services, enquiries and bookings.'
               : 'Your saved services, requests and appointments.'
           )}</p>
         </div>
         <div class="cluster">
           ${
-            isProvider
+            isProvider && visibleTabs(user).some(tab => tab.key === 'add')
               ? `<a class="btn btn--primary btn--sm" href="#/account/wizard">${icon('fa-circle-plus')} Add listing</a>`
               : ''
           }
@@ -457,14 +469,14 @@ function compareTab() {
       String(listing.reviewCount || 0),
       `${provider.responseMins || 45} min`,
       listing.verified ? 'Yes' : 'No',
-      provider.hours || listing.hours || '—',
+      provider.hours || listing.hours || '–',
       coverage || 'Not stated',
     ];
   };
 
   host.append(
     fromHtml(`
-      <div class="table-wrap">
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Listing comparison">
         <table class="table table--compare">
           <thead>
             <tr>
@@ -667,7 +679,7 @@ function requestsTab(user) {
     host.append(
       emptyState({
         title: 'No requests',
-        text: 'Requests are matched by category and coverage — no AI involved.',
+        text: 'Requests are matched by category and coverage, no AI involved.',
         iconName: 'fa-clipboard-list',
         action: { label: 'Post a request', href: '#/request' },
       })
@@ -786,7 +798,7 @@ function quotesTab(user) {
           const request = db.serviceRequests.find((item) => item.id === row.requestId) || {};
           return `<tr>
             <td>${esc(request.title || 'Request removed')}</td>
-            <td>${esc(isProvider ? request.customerName || '—' : row.providerName)}</td>
+            <td>${esc(isProvider ? request.customerName || '–' : row.providerName)}</td>
             <td>${esc(money(row.amount, row.currency))}</td>
             <td>${esc(String(row.timeframeDays))} days</td>
             <td>${statusChip(row.status)}</td>
@@ -810,7 +822,7 @@ function quotesTab(user) {
   node.querySelectorAll('[data-accept]').forEach((button) => {
     button.addEventListener('click', () => {
       const result = decideQuote(button.dataset.accept, 'accept');
-      toast(result.ok ? 'Quote accepted — other quotes declined' : result.reason, result.ok ? 'success' : 'error');
+      toast(result.ok ? 'Quote accepted, other quotes declined' : result.reason, result.ok ? 'success' : 'error');
       navigate('#/account/quotes');
     });
   });
@@ -851,7 +863,7 @@ function bookingsTab(user) {
           return `<tr>
             <td>${esc(formatDate(row.date))} · ${esc(row.time)}</td>
             <td>${esc(listing.title || 'Listing removed')}</td>
-            <td>${esc(isProvider ? row.customerName : provider.name || '—')}</td>
+            <td>${esc(isProvider ? row.customerName : provider.name || '–')}</td>
             <td>${statusChip(row.status)}${
               row.rescheduleReason
                 ? `<p class="muted">${esc(row.rescheduleReason)}</p>`
@@ -1224,7 +1236,7 @@ function billingTab(user) {
                 planId: button.dataset.plan,
                 method: document.getElementById('pay-method').value,
               });
-              toast('Payment failed (simulated) — no entitlement granted', 'error');
+              toast('Payment failed (simulated), no entitlement granted', 'error');
               navigate('#/account/billing');
             },
           },
@@ -1297,7 +1309,7 @@ function analyticsTab(user) {
       <header class="dash__head">
         <div>
           <h1>Analytics</h1>
-          <p class="page__lead">Local demo events only — seeded history plus anything done in this
+          <p class="page__lead">Local demo events only, seeded history plus anything done in this
             browser. Never presented as market data.</p>
         </div>
         <div class="chip-row">
@@ -1405,7 +1417,7 @@ function verificationTab(user) {
       </header>
       <section class="card">
         <h2>Submit evidence</h2>
-        <p class="muted">Uploads are file names only — nothing is read, stored or transmitted.</p>
+        <p class="muted">Uploads are file names only, nothing is read, stored or transmitted.</p>
         <form class="form" data-verify>
           <label class="field"><span>Account type</span>
             <select class="input" name="kind">
@@ -1430,7 +1442,7 @@ function verificationTab(user) {
               <td>${esc(row.kind)}</td>
               <td>${esc((row.documents || []).join(', '))}</td>
               <td>${statusChip(row.status)}</td>
-              <td>${esc(row.reason || '—')}</td>
+              <td>${esc(row.reason || '–')}</td>
             </tr>`
           ),
           'No verification requests yet.'
@@ -1477,8 +1489,7 @@ function mediaTab(user) {
       <header class="dash__head">
         <div>
           <h1>Media</h1>
-          <p class="page__lead">Deterministic artwork is generated per listing, so the demo never
-            requests a remote image.</p>
+          <p class="page__lead">Images for your listings are stored locally.</p>
         </div>
         <span class="badge badge--muted">${rows.length} assets</span>
       </header>
@@ -1489,11 +1500,11 @@ function mediaTab(user) {
                 .map((row) => {
                   const listing = listingById(row.listingId);
                   return `<figure class="media-card">
-                    <img src="${esc(artworkFor(row.seed || row.listingId))}" alt="${esc(
-                      row.alt
+                    <img src="${esc(imageFor(db.listings.find(item => item.id === row.listingId), row.seed || row.listingId))}" alt="${esc(
+                      (row.alt || '').replace(/ artwork$/, '')
                     )}" loading="lazy" width="320" height="200">
                     <figcaption>
-                      <strong>${esc(row.alt)}</strong>
+                      <strong>${esc((row.alt || '').replace(/ artwork$/, ''))}</strong>
                       <span class="muted">${esc(row.kind)} · ${esc(
                         row.public ? 'public' : 'private'
                       )}</span>
@@ -1611,7 +1622,7 @@ function profileTab(user) {
   });
 
   node.querySelector('[data-password]').addEventListener('click', () => {
-    toast('Password change simulated — demo password unchanged', 'info');
+    toast('Password change simulated, demo password unchanged', 'info');
   });
 
   return node;
@@ -1765,7 +1776,7 @@ function notificationsTab(user) {
       <header class="dash__head">
         <div>
           <h1>Notifications</h1>
-          <p class="page__lead">${unread} unread of ${rows.length}. In-app only — nothing is sent.</p>
+          <p class="page__lead">${unread} unread of ${rows.length}. In-app only, nothing is sent.</p>
         </div>
         <button class="btn btn--sm" type="button" data-read-all ${
           unread ? '' : 'disabled'

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Zumah — hash router
+   Zumah, hash router
    Routes look like #/browse?category=plumbing&page=2
    Handles params, query strings, scroll restoration, focus management,
    active-nav marking and a real 404 view.

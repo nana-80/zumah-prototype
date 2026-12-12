@@ -1,0 +1,519 @@
+[
+  {
+    "id": "lst_emergency-leak-repair-pipe-replacement",
+    "subject": "Emergency leak repair & pipe replacement",
+    "category": "cat_plumbing",
+    "file": "app/assets/images/photos/emergency-leak-repair-pipe-replacement.webp",
+    "source": "Generated illustrative photo",
+    "bytes": 39774,
+    "gallery": [
+      "app/assets/images/photos/plumber.webp"
+    ]
+  },
+  {
+    "id": "lst_water-tank-installation-and-servicing",
+    "subject": "Water tank installation and servicing",
+    "category": "cat_plumbing",
+    "file": "app/assets/images/photos/water-tank-installation-and-servicing.webp",
+    "source": "Generated illustrative photo",
+    "bytes": 43510
+  },
+  {
+    "id": "lst_blocked-drain-clearing-same-day",
+    "subject": "Blocked drain clearing, same day",
+    "category": "cat_plumbing",
+    "file": "app/assets/images/photos/blocked-drain-clearing-same-day.webp",
+    "source": "Generated illustrative photo",
+    "bytes": 55554
+  },
+  {
+    "id": "lst_deep-clean-for-3-bedroom-homes",
+    "subject": "Deep clean for 3-bedroom homes",
+    "category": "cat_home-cleaning",
+    "file": "app/assets/images/photos/deep-clean-for-3-bedroom-homes.webp",
+    "source": "Generated illustrative photo",
+    "bytes": 47730
+  },
+  {
+    "id": "lst_move-out-clean-with-checklist-report",
+    "subject": "Move-out clean with checklist report",
+    "category": "cat_home-cleaning",
+    "file": "app/assets/images/photos/move-out-clean-with-checklist-report.webp",
+    "source": "Generated illustrative photo",
+    "bytes": 24604
+  },
+  {
+    "id": "lst_post-construction-site-cleaning",
+    "subject": "Post-construction site cleaning",
+    "category": "cat_home-cleaning",
+    "file": "app/assets/images/photos/post-construction-site-cleaning.webp",
+    "source": "Generated illustrative photo",
+    "bytes": 52412
+  },
+  {
+    "id": "lst_full-house-rewiring-with-load-test",
+    "subject": "Full house rewiring with load test",
+    "category": "cat_electrical",
+    "file": "app/assets/images/photos/full-house-rewiring-with-load-test.webp",
+    "source": "Generated illustrative photo",
+    "bytes": 34136,
+    "gallery": [
+      "app/assets/images/photos/electrician.webp"
+    ]
+  },
+  {
+    "id": "lst_generator-changeover-and-servicing",
+    "subject": "Generator changeover and servicing",
+    "category": "cat_electrical",
+    "file": "app/assets/images/photos/generator-changeover-and-servicing.webp",
+    "source": "Generated illustrative photo",
+    "bytes": 52674
+  },
+  {
+    "id": "lst_lighting-installation-and-fault-finding",
+    "subject": "Lighting installation and fault finding",
+    "category": "cat_electrical",
+    "file": "app/assets/images/photos/lighting-installation-and-fault-finding.webp",
+    "source": "Generated illustrative photo",
+    "bytes": 17204
+  },
+  {
+    "id": "lst_split-ac-installation-1-2hp",
+    "subject": "Split AC installation (1–2HP)",
+    "category": "cat_ac-refrigeration",
+    "file": "app/assets/images/photos/split-ac-installation-1-2hp.webp",
+    "source": "Generated illustrative photo",
+    "bytes": 24014,
+    "gallery": [
+      "app/assets/images/photos/hero-installer.webp",
+      "app/assets/images/photos/ac-servicing-and-gas-top-up.webp"
+    ]
+  },
+  {
+    "id": "lst_ac-servicing-and-gas-top-up",
+    "subject": "AC servicing and gas top-up",
+    "category": "cat_ac-refrigeration",
+    "file": "app/assets/images/photos/ac-servicing-and-gas-top-up.webp",
+    "source": "Generated illustrative photo",
+    "bytes": 49172,
+    "gallery": [
+      "app/assets/images/photos/hero-installer.webp",
+      "app/assets/images/photos/split-ac-installation-1-2hp.webp"
+    ]
+  },
+  {
+    "id": "lst_cold-room-repair-and-maintenance",
+    "subject": "Cold room repair and maintenance",
+    "category": "cat_ac-refrigeration",
+    "file": "app/assets/images/photos/cold-room-repair-and-maintenance.webp",
+    "source": "Generated illustrative photo",
+    "bytes": 33310
+  },
+  {
+    "id": "lst_built-in-wardrobe-made-to-measure",
+    "subject": "Built-in wardrobe, made to measure",
+    "category": "cat_carpentry",
+    "file": "app/assets/images/photos/built-in-wardrobe-made-to-measure.webp",
+    "source": "Generated illustrative photo",
+    "bytes": 32690
+  },
+  {
+    "id": "lst_hardwood-doors-supplied-and-fitted",
+    "subject": "Hardwood doors supplied and fitted",
+    "category": "cat_carpentry",
+    "file": "app/assets/images/photos/hardwood-doors-supplied-and-fitted.webp",
+    "source": "Generated illustrative photo",
+    "bytes": 34128
+  },
+  {
+    "id": "lst_furniture-repair-and-refinishing",
+    "subject": "Furniture repair and refinishing",
+    "category": "cat_carpentry",
+    "file": "app/assets/images/photos/furniture-repair-and-refinishing.webp",
+    "source": "Generated illustrative photo",
+    "bytes": 49920
+  },
+  {
+    "id": "lst_interior-repaint-per-room",
+    "subject": "Interior repaint, per room",
+    "category": "cat_painting",
+    "file": "app/assets/images/photos/interior-repaint-per-room.webp",
+    "source": "Generated illustrative photo",
+    "bytes": 28788
+  },
+  {
+    "id": "lst_exterior-painting-and-weatherproofing",
+    "subject": "Exterior painting and weatherproofing",
+    "category": "cat_painting",
+    "file": "app/assets/images/photos/exterior-painting-and-weatherproofing.webp",
+    "source": "Generated illustrative photo",
+    "bytes": 44512
+  },
+  {
+    "id": "lst_pop-ceiling-and-plaster-finishing",
+    "subject": "POP ceiling and plaster finishing",
+    "category": "cat_painting",
+    "file": "app/assets/images/photos/pop-ceiling-and-plaster-finishing.webp",
+    "source": "Generated illustrative photo",
+    "bytes": 21764
+  },
+  {
+    "id": "lst_bathroom-tiling-and-waterproofing",
+    "subject": "Bathroom tiling and waterproofing",
+    "category": "cat_construction",
+    "file": "app/assets/images/photos/bathroom-tiling-and-waterproofing.webp",
+    "source": "Generated illustrative photo",
+    "bytes": 40200
+  },
+  {
+    "id": "lst_roof-repair-and-gutter-replacement",
+    "subject": "Roof repair and gutter replacement",
+    "category": "cat_construction",
+    "file": "app/assets/images/photos/roof-repair-and-gutter-replacement.webp",
+    "source": "Generated illustrative photo",
+    "bytes": 37616
+  },
+  {
+    "id": "lst_wedding-catering-150-guests",
+    "subject": "Wedding catering, 150 guests",
+    "category": "cat_catering-events",
+    "file": "app/assets/images/photos/wedding-catering-150-guests.webp",
+    "source": "Generated illustrative photo",
+    "bytes": 49098,
+    "gallery": [
+      "app/assets/images/photos/chef.webp",
+      "app/assets/images/photos/private-chef-for-a-dinner-party.webp"
+    ]
+  },
+  {
+    "id": "lst_corporate-lunch-delivery-weekly",
+    "subject": "Corporate lunch delivery, weekly",
+    "category": "cat_catering-events",
+    "file": "app/assets/images/photos/corporate-lunch-delivery-weekly.webp",
+    "source": "Generated illustrative photo",
+    "bytes": 56120
+  },
+  {
+    "id": "lst_private-chef-for-a-dinner-party",
+    "subject": "Private chef for a dinner party",
+    "category": "cat_catering-events",
+    "file": "app/assets/images/photos/private-chef-for-a-dinner-party.webp",
+    "source": "Generated illustrative photo",
+    "bytes": 31596,
+    "gallery": [
+      "app/assets/images/photos/chef.webp"
+    ]
+  },
+  {
+    "id": "lst_bridal-makeup-and-gele",
+    "subject": "Bridal makeup and gele",
+    "category": "cat_beauty-wellness",
+    "file": "app/assets/images/photos/bridal-makeup-and-gele.webp",
+    "source": "Generated illustrative photo",
+    "bytes": 41808
+  },
+  {
+    "id": "lst_knotless-braiding-at-home",
+    "subject": "Knotless braiding at home",
+    "category": "cat_beauty-wellness",
+    "file": "app/assets/images/photos/knotless-braiding-at-home.webp",
+    "source": "Generated illustrative photo",
+    "bytes": 40618
+  },
+  {
+    "id": "lst_office-network-setup-and-cabling",
+    "subject": "Office network setup and cabling",
+    "category": "cat_technology-it",
+    "file": "app/assets/images/photos/office-network-setup-and-cabling.webp",
+    "source": "Generated illustrative photo",
+    "bytes": 42542
+  },
+  {
+    "id": "lst_cctv-install-8-cameras-and-recorder",
+    "subject": "CCTV install, 8 cameras and recorder",
+    "category": "cat_technology-it",
+    "file": "app/assets/images/photos/cctv-install-8-cameras-and-recorder.webp",
+    "source": "Generated illustrative photo",
+    "bytes": 33338
+  },
+  {
+    "id": "lst_house-move-within-accra",
+    "subject": "House move within Accra",
+    "category": "cat_transport-logistics",
+    "file": "app/assets/images/photos/house-move-within-accra.webp",
+    "source": "Generated illustrative photo",
+    "bytes": 35204
+  },
+  {
+    "id": "lst_airport-transfer-one-way",
+    "subject": "Airport transfer, one way",
+    "category": "cat_transport-logistics",
+    "file": "app/assets/images/photos/airport-transfer-one-way.webp",
+    "source": "Generated illustrative photo",
+    "bytes": 39292
+  },
+  {
+    "id": "lst_full-car-service-and-diagnostics",
+    "subject": "Full car service and diagnostics",
+    "category": "cat_automobile",
+    "file": "app/assets/images/photos/full-car-service-and-diagnostics.webp",
+    "source": "Generated illustrative photo",
+    "bytes": 40962
+  },
+  {
+    "id": "lst_auto-detailing-interior-and-exterior",
+    "subject": "Auto detailing, interior and exterior",
+    "category": "cat_automobile",
+    "file": "app/assets/images/photos/auto-detailing-interior-and-exterior.webp",
+    "source": "Generated illustrative photo",
+    "bytes": 58676
+  },
+  {
+    "id": "lst_wassce-maths-intensive-12-weeks",
+    "subject": "WASSCE maths intensive, 12 weeks",
+    "category": "cat_education-tutoring",
+    "file": "app/assets/images/photos/wassce-maths-intensive-12-weeks.webp",
+    "source": "Generated illustrative photo",
+    "bytes": 56690
+  },
+  {
+    "id": "lst_primary-maths-and-english-tutoring",
+    "subject": "Primary maths and English tutoring",
+    "category": "cat_education-tutoring",
+    "file": "app/assets/images/photos/primary-maths-and-english-tutoring.webp",
+    "source": "Generated illustrative photo",
+    "bytes": 46456
+  },
+  {
+    "id": "lst_home-nursing-day-shift",
+    "subject": "Home nursing, day shift",
+    "category": "cat_health-care",
+    "file": "app/assets/images/photos/home-nursing-day-shift.webp",
+    "source": "Generated illustrative photo",
+    "bytes": 45336
+  },
+  {
+    "id": "lst_physiotherapy-follow-up-visit",
+    "subject": "Physiotherapy follow-up visit",
+    "category": "cat_health-care",
+    "file": "app/assets/images/photos/physiotherapy-follow-up-visit.webp",
+    "source": "Generated illustrative photo",
+    "bytes": 30496
+  },
+  {
+    "id": "lst_house-rewiring-with-a-new-distribution-board",
+    "subject": "House rewiring with a new distribution board",
+    "category": "cat_electrical",
+    "file": "app/assets/images/photos/house-rewiring-with-a-new-distribution-board.webp",
+    "source": "Generated illustrative photo",
+    "bytes": 44866,
+    "gallery": [
+      "app/assets/images/photos/electrician.webp"
+    ]
+  },
+  {
+    "id": "lst_small-chops-and-party-trays-for-50-guests",
+    "subject": "Small chops and party trays for 50 guests",
+    "category": "cat_catering-events",
+    "file": "app/assets/images/photos/small-chops-and-party-trays-for-50-guests.webp",
+    "source": "Generated illustrative photo",
+    "bytes": 51438
+  },
+  {
+    "id": "lst_cracked-screen-replacement-most-phones-in-40-min",
+    "subject": "Cracked screen replacement, most phones in 40 minutes",
+    "category": "cat_technology-it",
+    "file": "app/assets/images/photos/phone-repairs.jpg",
+    "source": "Client WordPress upload, wp-content/uploads/2026/11/IMG-20261130-WA0022.jpg",
+    "bytes": 108861
+  },
+  {
+    "id": "lst_ac-servicing-and-gas-top-up-for-split-units",
+    "subject": "AC servicing and gas top-up for split units",
+    "category": "cat_ac-refrigeration",
+    "file": "app/assets/images/photos/ac-servicing-and-gas-top-up-for-split-units.webp",
+    "source": "Generated illustrative photo",
+    "bytes": 49172,
+    "gallery": [
+      "app/assets/images/photos/hero-installer.webp",
+      "app/assets/images/photos/split-ac-installation-1-2hp.webp"
+    ]
+  },
+  {
+    "id": "lst_weekly-compound-and-lawn-maintenance",
+    "subject": "Weekly compound and lawn maintenance",
+    "category": "cat_garden-outdoors",
+    "file": "app/assets/images/photos/gardening-service.jpg",
+    "source": "Client WordPress upload, wp-content/uploads/2026/06/IMG-20260617-WA0004.jpg",
+    "bytes": 229325
+  },
+  {
+    "id": "lst_mobile-cocktail-bar-for-weddings-and-launches",
+    "subject": "Mobile cocktail bar for weddings and launches",
+    "category": "cat_catering-events",
+    "file": "app/assets/images/photos/cocktail-service.jpg",
+    "source": "Client WordPress upload, wp-content/uploads/2025/10/Shirley-Temple-BeMond-2.jpg",
+    "bytes": 248334
+  },
+  {
+    "id": "lst_chauffeur-driven-car-hire-full-day",
+    "subject": "Chauffeur-driven car hire, full day",
+    "category": "cat_transport-logistics",
+    "file": "app/assets/images/photos/chauffeur-car.jpg",
+    "source": "Client WordPress upload, wp-content/uploads/2026/05/Screenshot_20260509_134621.jpg",
+    "bytes": 422982
+  },
+  {
+    "id": "lst_security-gates-and-railings-measured-and-fitted",
+    "subject": "Security gates and railings, measured and fitted",
+    "category": "cat_construction",
+    "file": "app/assets/images/photos/welding-service.jpg",
+    "source": "Client WordPress upload, wp-content/uploads/2025/10/FB_IMG_17600298537945554.jpg",
+    "bytes": 32161
+  },
+  {
+    "id": "lst_corporate-shirts-and-kente-outfits-made-to-measu",
+    "subject": "Corporate shirts and kente outfits, made to measure",
+    "category": "cat_fashion-tailoring",
+    "file": "app/assets/images/photos/seamstress-studio.jpg",
+    "source": "Client WordPress upload, wp-content/uploads/2026/06/IMG-20260605-WA7385.jpg",
+    "bytes": 150064,
+    "gallery": [
+      "app/assets/images/photos/designer.webp"
+    ]
+  },
+  {
+    "id": "lst_school-desks-and-chairs-supplied-in-bulk",
+    "subject": "School desks and chairs supplied in bulk",
+    "category": "cat_carpentry",
+    "file": "app/assets/images/photos/school-furniture.jpg",
+    "source": "Client WordPress upload, wp-content/uploads/2026/11/IMG-20261125-WA0009.jpg",
+    "bytes": 63687
+  },
+  {
+    "id": "lst_brand-launch-campaign-for-a-small-business",
+    "subject": "Brand launch campaign for a small business",
+    "category": "cat_creative-marketing",
+    "file": "app/assets/images/photos/agency-team.jpg",
+    "source": "Client WordPress upload, wp-content/uploads/2026/04/IMG-20260423-WA0004.jpg",
+    "bytes": 56996
+  },
+  {
+    "id": "lst_business-website-with-booking-and-mobile-money",
+    "subject": "Business website with booking and Mobile Money",
+    "category": "cat_technology-it",
+    "file": "app/assets/images/photos/business-website-with-booking-and-mobile-money.webp",
+    "source": "Generated illustrative photo",
+    "bytes": 39578
+  },
+  {
+    "id": "lst_proofreading-and-editing-for-theses-and-reports",
+    "subject": "Proofreading and editing for theses and reports",
+    "category": "cat_creative-marketing",
+    "file": "app/assets/images/photos/proofreading-and-editing-for-theses-and-reports.webp",
+    "source": "Generated illustrative photo",
+    "bytes": 31054
+  },
+  {
+    "id": "lst_primary-maths-and-english-tutoring-twice-weekly",
+    "subject": "Primary maths and English tutoring, twice weekly",
+    "category": "cat_education-tutoring",
+    "file": "app/assets/images/photos/primary-maths-and-english-tutoring-twice-weekly.webp",
+    "source": "Generated illustrative photo",
+    "bytes": 47162
+  },
+  {
+    "id": "lst_academic-support-and-research-guidance",
+    "subject": "Academic support and research guidance",
+    "category": "cat_education-tutoring",
+    "file": "app/assets/images/photos/academic-support-and-research-guidance.webp",
+    "source": "Generated illustrative photo",
+    "bytes": 31106
+  },
+  {
+    "id": "lst_popcorn-and-small-chops-for-birthdays",
+    "subject": "Popcorn and small chops for birthdays",
+    "category": "cat_catering-events",
+    "file": "app/assets/images/photos/popcorn-and-small-chops-for-birthdays.webp",
+    "source": "Generated illustrative photo",
+    "bytes": 49908
+  },
+  {
+    "id": "lst_bulk-sms-setup-with-sender-id",
+    "subject": "Bulk SMS setup with sender ID",
+    "category": "cat_technology-it",
+    "file": "app/assets/images/photos/bulk-sms-setup-with-sender-id.webp",
+    "source": "Generated illustrative photo",
+    "bytes": 45954
+  },
+  {
+    "id": "lst_tablet-and-phone-screen-repair-in-tema",
+    "subject": "Tablet and phone screen repair in Tema",
+    "category": "cat_technology-it",
+    "file": "app/assets/images/photos/tablet-and-phone-screen-repair-in-tema.webp",
+    "source": "Generated illustrative photo",
+    "bytes": 39076,
+    "gallery": [
+      "app/assets/images/photos/phone-repairs.jpg"
+    ]
+  },
+  {
+    "id": "lst_knotless-braids-and-cornrows-at-home",
+    "subject": "Knotless braids and cornrows at home",
+    "category": "cat_beauty-wellness",
+    "file": "app/assets/images/photos/knotless-braids-and-cornrows-at-home.webp",
+    "source": "Generated illustrative photo",
+    "bytes": 40988,
+    "gallery": [
+      "app/assets/images/photos/knotless-braiding-at-home.webp"
+    ]
+  },
+  {
+    "id": "lst_loc-retwist-and-scalp-care",
+    "subject": "Loc retwist and scalp care",
+    "category": "cat_beauty-wellness",
+    "file": "app/assets/images/photos/loc-retwist-and-scalp-care.webp",
+    "source": "Generated illustrative photo",
+    "bytes": 36270
+  },
+  {
+    "id": "lst_landscaping-and-compound-upkeep-in-takoradi",
+    "subject": "Landscaping and compound upkeep in Takoradi",
+    "category": "cat_garden-outdoors",
+    "file": "app/assets/images/photos/landscaping-and-compound-upkeep-in-takoradi.webp",
+    "source": "Generated illustrative photo",
+    "bytes": 48618
+  },
+  {
+    "id": "lst_personal-driver-for-daily-or-weekly-hire",
+    "subject": "Personal driver for daily or weekly hire",
+    "category": "cat_transport-logistics",
+    "file": "app/assets/images/photos/personal-driver-for-daily-or-weekly-hire.webp",
+    "source": "Generated illustrative photo",
+    "bytes": 27046
+  },
+  {
+    "id": "lst_weekly-home-and-office-cleaning",
+    "subject": "Weekly home and office cleaning",
+    "category": "cat_home-cleaning",
+    "file": "app/assets/images/photos/weekly-home-and-office-cleaning.webp",
+    "source": "Generated illustrative photo",
+    "bytes": 26592
+  },
+  {
+    "id": "lst_business-development-consulting-for-smes",
+    "subject": "Business development consulting for SMEs",
+    "category": "cat_creative-marketing",
+    "file": "app/assets/images/photos/consultant-portrait.jpg",
+    "source": "Client WordPress upload, wp-content/uploads/2026/04/IMG-20260409-WA0000.jpg",
+    "bytes": 469605
+  },
+  {
+    "id": "lst_device-accessories-and-phone-sales",
+    "subject": "Device accessories and phone sales",
+    "category": "cat_technology-it",
+    "file": "app/assets/images/photos/device-accessories-and-phone-sales.webp",
+    "source": "Generated illustrative photo",
+    "bytes": 35578
+  }
+]

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Zumah — shared helpers
+   Zumah, shared helpers
    Pure functions only: no DOM singletons, no storage access.
    ========================================================================== */
 
@@ -56,7 +56,7 @@ export function hashString(input) {
   return hash >>> 0;
 }
 
-/** Seeded PRNG — same seed always yields the same stream (mulberry32). */
+/** Seeded PRNG, same seed always yields the same stream (mulberry32). */
 export function makeRng(seed) {
   let state = typeof seed === 'number' ? seed >>> 0 : hashString(String(seed));
   return function rng() {

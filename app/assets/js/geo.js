@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Zumah — geography helpers
+   Zumah, geography helpers
    Sample coordinates for the seeded areas, a Haversine distance and a plain
    equirectangular projection so the demo SVG map can place markers without a
    mapping provider. Swap `mapAdapter` for Google Maps in production; nothing

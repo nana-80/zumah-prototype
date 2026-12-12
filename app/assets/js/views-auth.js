@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Zumah — sign in, register and the demo launcher
+   Zumah, sign in, register and the demo launcher
    Mock auth only. The demo launcher is the intended way in: it shows the
    fixed credentials so nothing is hidden behind developer tools.
    ========================================================================== */
@@ -24,7 +24,7 @@ function authAside({ eyebrow, title, lede, benefits, foot }) {
   const brand = getBrand();
   return `
     <aside class="auth__aside">
-      <a class="auth__aside-brand" href="#/" aria-label="Zumah — home">
+      <a class="auth__aside-brand" href="#/" aria-label="Zumah, home">
         <img src="${esc(brand.wordmarkCompactLight)}" alt="Zumah" width="599" height="163">
       </a>
       <div class="auth__aside-body">
@@ -46,7 +46,7 @@ function authShell(aside, cardBody) {
       ${aside}
       <section class="auth__panel">
         <div class="auth__card">
-          <a class="auth__mobile-brand" href="#/" aria-label="Zumah — home">
+          <a class="auth__mobile-brand" href="#/" aria-label="Zumah, home">
             <img src="${esc(brand.wordmarkCompactInk)}" alt="Zumah" width="599" height="163">
           </a>
           ${cardBody}
@@ -94,9 +94,9 @@ export function demoView() {
     <div class="launch">
       <header class="launch__head">
         <p class="eyebrow">Demo launcher</p>
-        <h1>Four roles, one datastore</h1>
+        <h1>Choose a demo role</h1>
         <p>Switching roles changes what you can see and do. Every guard is simulated in the
-          browser — these are fake accounts with a fixed password, and sign-in here is not security.</p>
+          browser, these are fake accounts with a fixed password, and sign-in here is not security.</p>
       </header>
       <div class="launch-grid">${cards}</div>
       <div class="callout callout--warn launch__note">
@@ -237,7 +237,7 @@ export function registerView(context) {
     lede:
       'One account covers both sides. Tick "list services" below and you will also get listings, leads and analytics.',
     benefits: [
-      'Free account — pay only if you want extra visibility',
+      'Free account, pay only if you want extra visibility',
       'Verified badges are earned, never bought',
       'Your data stays in this browser; nothing is transmitted',
     ],
@@ -262,7 +262,7 @@ export function registerView(context) {
         <label class="auth-field__label" for="reg-email">Email</label>
         <input class="auth-field__control" id="reg-email" name="email" type="email"
           autocomplete="email" required>
-        <p class="auth-field__hint">Demo only — use something like <code>you@example.com</code>.</p>
+        <p class="auth-field__hint">Demo only, use something like <code>you@example.com</code>.</p>
         <p class="auth-field__error" data-error="email" hidden></p>
       </div>
       <div class="auth-field">
@@ -362,7 +362,7 @@ export function restrictedView({ reason = 'signin', user = null, needs = 'this a
         <h1>Not available for this role</h1>
         <p>Your demo role (<strong>${esc(user.role)}</strong>) cannot open ${esc(
           needs
-        )}. Role guards are simulated in the store — switch role from the launcher to inspect it.</p>
+        )}. Role guards are simulated in the store, switch role from the launcher to inspect it.</p>
         <div class="restricted__actions">
           <a class="btn btn--primary" href="#/demo">Open demo launcher</a>
           <a class="btn" href="#/account">Back to dashboard</a>

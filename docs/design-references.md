@@ -1,5 +1,25 @@
 # Design references
 
+## Approved redesign, 12 December 2026
+
+The Drive brief ZUMAH_UI_REDESIGN_CODEX.md v1.0 supersedes the early art direction below. All twelve PNGs were inspected locally. The originals and QA screenshots are in the ignored design-references directory outside the web root.
+
+| Reference | Application |
+| --- | --- |
+| 01, 08 | Light home hero, Ghanaian service photography, category tiles, directory cards |
+| 02, 03 | Browse, filter panel, view switcher, listing gallery and contact panel |
+| 04, 07 | Account and admin navigation, metrics, operational tables |
+| 05, 10 | Eight source-defined wizard steps with numbered mobile timeline |
+| 06, 11 | Sign-in, registration and demo roles |
+| 09, 12 | Mobile role menus and narrow dashboards |
+
+Use tokens.css for shared values and design.css for the responsive component rules. System sans, white surfaces, navy selection on lavender, red primary action and thin neutral borders are the defaults. Normal white on red is about 4.57 to 1. The compatibility muted ink is #596071 to keep small type readable on alternate surfaces. The existing wordmark and favicon remain unchanged. There was no dark-mode preference in source.
+
+The desktop header condenses to a Home icon on scroll. Sidebars retain their compact preference under zumah:ui:compact. The mobile menu and account drawer use one modal dialog with separate content and triggers. Role shortcuts are limited to signed-in phone layouts. The action row, help button and shortcuts have independent space. Dashboard tables use labelled records where possible and a contained table for comparisons.
+
+## Historical art direction
+
+
 What the UI is aiming at, and why it looks nothing like a stock directory theme.
 
 ## The brief, in one line

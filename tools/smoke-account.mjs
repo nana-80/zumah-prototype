@@ -136,6 +136,15 @@ check('failed payment writes a failed order', failed.ok && storeMod.get().orders
 check('refund rejects unpaid orders', !data.refundOrder(storeMod.get().orders[0].id).ok);
 
 console.log('listing lifecycle');
+const partial = data.saveListing({ title: 'Partial plumbing listing', status: 'draft' });
+check('partial draft is saved', partial.ok && partial.status === 'draft');
+const finished = data.saveListing({
+  id: partial.id, title: 'Completed plumbing listing',
+  description: 'Complete service description for the moderation transition test.',
+  categorySlug: 'plumbing', locationId: areaId, priceType: 'quote',
+});
+check('completed draft enters moderation', finished.ok && finished.status === 'pending');
+
 const draft = data.saveListing({
   title: 'Test listing from the smoke test',
   description:

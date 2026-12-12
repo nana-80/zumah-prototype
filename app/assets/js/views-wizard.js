@@ -1,7 +1,6 @@
 /* ==========================================================================
-   Zumah — add / edit listing wizard
+   Zumah, add / edit listing wizard
    Eight steps driven by a declarative schema so validation and markup stay in
-   one place. Nothing is written until "Save draft" or "Submit".
    ========================================================================== */
 
 import { esc, money } from './util.js';
@@ -11,7 +10,7 @@ import { requireSignIn, currentProvider } from './auth.js';
 import { restrictedView } from './views-auth.js';
 import { navigate } from './router.js';
 import { saveListing } from './account-data.js';
-import { artworkFor } from './artwork.js';
+import { artworkFor, imageFor } from './artwork.js';
 import { coordsFor } from './geo.js';
 import { createMap } from './map.js';
 
@@ -39,7 +38,7 @@ function stepSchema(db, settings) {
         field('planId', 'Plan', 'select', {
           options: db.plans.map((plan) => [
             plan.id,
-            `${plan.name} — ${plan.price ? money(plan.price, plan.currency) : 'Free'} (${plan.listingLimit} listing${plan.listingLimit === 1 ? '' : 's'})`,
+            `${plan.name}, ${plan.price ? money(plan.price, plan.currency) : 'Free'} (${plan.listingLimit} listing${plan.listingLimit === 1 ? '' : 's'})`,
           ]),
           help: 'Plans set the listing allowance. Payment is simulated separately.',
         }),
@@ -95,7 +94,7 @@ function stepSchema(db, settings) {
             ['', 'Choose an area…'],
             ...areas.map((area) => {
               const region = db.locations.find((item) => item.id === area.parentId);
-              return [area.id, `${area.name} — ${region ? region.name : ''}`];
+              return [area.id, `${area.name}, ${region ? region.name : ''}`];
             }),
           ],
         }),
@@ -161,6 +160,7 @@ export function wizardView(context) {
       </header>
       <ol class="wizard__steps" data-steps></ol>
       <form class="card form" data-wizard novalidate></form>
+      <p class="muted">Changes are only saved when you save a draft or submit.</p>
       <div class="wizard__foot">
         <button class="btn" type="button" data-back>${icon('fa-arrow-left')} Back</button>
         <div class="cluster">
@@ -245,10 +245,11 @@ export function wizardView(context) {
 
 
   const paintSteps = () => {
+    stepsEl.style.setProperty('--progress', String(step / (STEP_LABELS.length - 1)));
     stepsEl.innerHTML = STEP_LABELS.map(
       (label, index) =>
-        `<li class="${index === step ? 'is-current' : index < step ? 'is-done' : ''}">
-          <span class="wizard__num">${index + 1}</span><span>${esc(label)}</span>
+        `<li ${index === step ? 'aria-current="step"' : ''} class="${index === step ? 'is-current' : index < step ? 'is-done' : ''}">
+          <span class="wizard__num">${index < step ? "✓" : index + 1}</span><span>${esc(label)}</span>
         </li>`
     ).join('');
   };
@@ -263,7 +264,7 @@ export function wizardView(context) {
     ];
     return `<h2>Preview &amp; submit</h2>
       <div class="preview">
-        <img src="${esc(artworkFor(state.id || state.title || 'preview'))}" alt="" width="640" height="400">
+        <img src="${esc(imageFor(state, state.title || 'preview'))}" alt="${esc(state.title || 'Listing preview')}" width="640" height="400">
         <div>
           <p class="eyebrow">${esc(category ? category.name : 'No category')}</p>
           <h3>${esc(state.title || 'Untitled listing')}</h3>
@@ -324,7 +325,7 @@ export function wizardView(context) {
           ? `${icon('fa-location-dot')} Pin at ${state.lat.toFixed(3)}, ${state.lng.toFixed(
               3
             )}${area ? ` · ${esc(area.name)}` : ''}`
-          : 'No pin yet — click the map or use the area centre.';
+          : 'No pin yet, click the map or use the area centre.';
     };
 
     const initial = typeof state.lat === 'number'
@@ -423,7 +424,7 @@ export function wizardView(context) {
           <input class="input" name="faq" placeholder="Do you charge a callout fee? | No, quotes are free."></label>
         <button class="btn btn--ghost btn--sm" type="button" data-add-faq>Add FAQ</button>
         <ul class="wizard__faq">${state.faq
-          .map((item) => `<li>${esc(item.q)} — ${esc(item.a)}</li>`)
+          .map((item) => `<li>${esc(item.q)}, ${esc(item.a)}</li>`)
           .join('')}</ul>`;
     }
 
@@ -432,7 +433,7 @@ export function wizardView(context) {
         ? `<fieldset class="field pin-field">
              <legend>Pin the service area</legend>
              <p class="field__help">Click the map to drop the pin. It feeds the radius search and the
-               map on your public listing — it is never shown as a street address.</p>
+               map on your public listing, it is never shown as a street address.</p>
              <div data-pin-map></div>
              <p class="pin-field__readout" data-pin-readout></p>
              <button class="btn btn--ghost btn--sm" type="button" data-pin-centre>

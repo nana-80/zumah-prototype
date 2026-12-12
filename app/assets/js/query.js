@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Zumah — view helpers
+   Zumah, view helpers
    Querying, filtering and sorting live here so views stay declarative.
    ========================================================================== */
 

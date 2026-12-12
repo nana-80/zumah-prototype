@@ -3,7 +3,13 @@
 Live status. Update this file at the end of every milestone; it is the first
 thing the client should read.
 
-_Last updated: 2026-12-11_
+_Last updated 2026-12-12_
+
+## Current redesign handoff
+
+Read the Drive brief and inspected references 01–12. The static prototype uses shared navy/red design tokens, the original brand, a responsive public header, role-aware navigation and collapsible workspaces. The eight-step wizard, directory, account, admin, auth, media and help surfaces share the new styling. No external runtime dependency or database reset was introduced.
+
+Run npm start and open http://localhost:8000/#/demo. The [current audit](acceptance.md) records 107 passing checks, Chrome workflow coverage, regression fixes, local screenshots and remaining limits. [Design references](design-references.md) and the [photo catalogue](listing-photos.json) document the handoff. Older entries below are historical.
 
 ## Milestones
 

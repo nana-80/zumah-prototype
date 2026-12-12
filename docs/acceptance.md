@@ -1,5 +1,32 @@
 # Acceptance checklist
 
+## Redesign verification | 12 December 2026
+
+This entry supersedes the earlier checkpoints for the redesign. It covers the static app against ZUMAH_UI_REDESIGN_CODEX.md. Historical WordPress parity work and earlier audit notes remain below.
+
+### Automated and visual checks
+
+- Baseline npm test passed 101 checks. Final npm test passed 107 (22 core, 37 account, 48 feature). Added partial draft and moderation transitions, navy default, local primary and gallery coverage, custom gallery priority and fallback checks. No previous assertion was removed. npm run check, node --check for every JS module and git diff --check passed.
+- Local Chrome via Playwright used disposable origins and real modules. Checked home, browse, details, sign-in, registration, launcher, account, wizard, admin and settings at widths 320, 375, 390, 430, 768, 1024, 1280 and 1440. No horizontal document overflow measured. Checked 125% root text at 320 on seven routes. Both reduced and normal motion were used. Tested drawer keyboard traversal, focus return, Escape, backdrop, link dismissal and guest versus authenticated layout. Measured separate mobile shortcut/help and wizard rectangles at 320, 390, 430 and 767. Map and list bounding boxes are separate.
+- Reviewed rendered screenshots including home, browse, gallery, forms, role drawers, floating navigation, dashboard tables and collapsed rail. In the ignored design-references folder see 1440-.jpg, 1440-detail.jpg, 1440-account.jpg, 1440-admin.jpg, 390-.jpg, 390-map.jpg, 320-account-wizard.jpg, drawer-final.jpg and collapsed.jpg. The twelve numbered PNGs are the Drive references. Checked primary white on #D14343 and hover #B73333. No em dash found in sampled first-party pages.
+
+### Browser outcomes
+
+- Exercised home search, category, location, budget, verified, rating, distance, clear and apply, sorting, pagination, grid/list/map and keyboard marker selection. Verified a real marker popup, gallery navigation, contact reveal and provider profile. Saved and compared items survived reload. Submitted a review, claim and report. Opened help and used a quick response. Checked header collapse and restoration, newsletter consent submission, support contact and secondary routes including privacy and 404.
+- Entered all four demo roles, tested sign-in shortcut and password toggle, registration validation and creation, sign-out, refresh, customer admin denial, public versus personal menus and cross-tab account changes. Visited 11 customer tabs, 18 provider tabs and all 16 admin modules. Verified desktop rail persistence and mobile visibility.
+- Submitted a service request, sent a provider quote and accepted it as customer. Booked and confirmed a service, recorded a provider enquiry reply, inspected media and notifications, and completed a simulated Pro purchase with ZUM20 (GH₵256). No real payment or outbound messaging.
+- Exercised eight wizard steps including category validation, Back, map pin, generated media, preview and policy. Saved an incomplete draft, reopened it, abandoned an edit without saving and checked the original title. Submitted, approved, verified search and detail after refresh, edited again, rejected, verified removal from public results and checked the audit event. Also verified automatic publication and a working new listing page.
+- Tested admin colour, compact density, outline buttons, hero visibility, hidden Saved tab and default list view. Exported JSON, confirmed reset and imported the backup. Verified legacy default conversion and preservation of a custom image and custom brand setting.
+
+### Findings and limits
+
+Fixed a visible closed menu, a comparison rendering exception, a hidden narrow hero, an overlapping map and results grid, and wizard action clearance. Existing issues uncovered during testing included drafts retaining draft status on final submission, new detail pages assuming an optional features array, public home cards linking to unpublished items, and stale cross-tab roles. Targeted retests passed.
+
+Navigation coverage does not imply every destructive control, settings combination, validation branch, custom field type or business workflow was tested. Chrome emulation does not establish physical-device, Safari, Firefox or screen-reader results. No independent accessibility certification, real integrations or new WordPress parity assessment was performed. The app has a light theme. Photos are illustrative and the tile-resolution limitation is recorded in assets.md.
+
+## Earlier checkpoints
+
+
 ## Reassessment — 12 December 2026
 
 This section takes precedence over the historical session notes below. Those

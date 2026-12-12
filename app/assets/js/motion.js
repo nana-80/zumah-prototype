@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Zumah — motion helpers
+   Zumah, motion helpers
    One IntersectionObserver drives the "rise into place" reveal used by the
    public sections, plus a helper for the "count up" figures. Everything is
    skipped when the visitor prefers reduced motion, and the observed nodes are

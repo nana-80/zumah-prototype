@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Zumah — demo help assistant
+   Zumah, demo help assistant
    A restrained bottom-right widget with deterministic, local answers. There is
    no model, no network and no live chat: every reply is built from the demo
    dataset, and the label says so. Transcripts stay in localStorage and can be
@@ -27,7 +27,7 @@ function settings() {
   return {
     enabled: admin.enabled !== false,
     greeting:
-      admin.greeting || 'Hi — ask about a service, a price, or how Zumah works.',
+      admin.greeting || 'Hi, ask about a service, a price, or how Zumah works.',
     showOnMobile: admin.showOnMobile !== false,
     escalationEmail: admin.escalationEmail || 'support@zumah.example',
   };
@@ -133,7 +133,7 @@ export function answerFor(text, db = get()) {
     links.push({ label: 'Add a listing', href: '#/account/wizard' });
     links.push({ label: 'Plans', href: '#/pricing' });
     return say(
-      'Providers publish through the listing wizard: category, details, price, area, hours, photos and FAQs, then submit. You need a provider account — the demo launcher has one.'
+      'Providers publish through the listing wizard: category, details, price, area, hours, photos and FAQs, then submit. You need a provider account, the demo launcher has one.'
     );
   }
 
@@ -173,7 +173,7 @@ export function answerFor(text, db = get()) {
   links.push({ label: 'Help & FAQ', href: '#/help' });
   links.push({ label: 'Browse services', href: '#/browse' });
   return say(
-    'I can help you find a service, understand pricing, publish a listing, or find the report and account flows. Try one of the quick actions, or ask about a trade — for example "electrician in Tema".'
+    'I can help you find a service, understand pricing, publish a listing, or find the report and account flows. Try one of the quick actions, or ask about a trade, for example "electrician in Tema".'
   );
 }
 
@@ -188,7 +188,7 @@ export function mountAssistant() {
 
   const node = fromHtml(`
     <div class="assistant${config.showOnMobile ? '' : ' assistant--desktop-only'}" data-assistant>
-      <button class="assistant__launcher" type="button" data-assistant-toggle
+      <button class="assistant__launcher" type="button" data-assistant-toggle aria-label="Help"
         aria-expanded="false" aria-controls="assistant-panel">
         ${icon('fa-comment-dots')}<span class="assistant__launcher-label">Help</span>
       </button>
@@ -197,7 +197,7 @@ export function mountAssistant() {
         <header class="assistant__head">
           <div>
             <p class="assistant__title">Zumah help</p>
-            <p class="assistant__sub">Demo help assistant — automated sample responses</p>
+            <p class="assistant__sub">Demo help assistant, automated sample responses</p>
           </div>
           <button class="btn btn--ghost btn--icon" type="button" data-assistant-close
             aria-label="Close help">${icon('fa-xmark')}</button>
@@ -384,7 +384,7 @@ function openTicket(messages, push) {
             });
           });
           if (result.ok) {
-            push('assistant', 'Ticket created — it is now in the admin support queue.');
+            push('assistant', 'Ticket created, it is now in the admin support queue.');
             toast('Support ticket created', 'success');
           } else {
             toast('Ticket could not be saved', 'error');

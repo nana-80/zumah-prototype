@@ -1,53 +1,91 @@
-/* ==========================================================================
-   Zumah — design tokens
-   Provisional palette (documented in docs/design-references.md).
-   Deep ink / warm off-white / muted emerald / neutral borders.
-   ========================================================================== */
-
 :root {
-  /* --- Colour: surfaces ------------------------------------------------ */
-  --paper: #faf7f1;
-  --paper-raised: #fffdf9;
-  --paper-sunken: #f2ede3;
-  --paper-inverse: #101d19;
+  --theme-primary: #1D1A4E;
+  --theme-secondary: #D14343;
+  --action-primary: #D14343;
+  --action-primary-hover: #B73333;
+  --action-primary-pressed: #9F2929;
+  --action-secondary: #1D1A4E;
+  --action-secondary-hover: #302B6B;
+  --action-secondary-pressed: #151238;
+  --outline-hover: #F0EFF7;
+  --outline-pressed: #E5E3F1;
+  --selected-bg: #EFEEF7;
+  --selected-text: #1D1A4E;
+  --active-indicator: #1D1A4E;
+  --hover-bg: #F6F7F9;
+  --focus-ring: #A7A2D4;
+  --surface: #FFFFFF;
+  --surface-alt: #F6F7F9;
+  --text-primary: #111111;
+  --text-muted: #6B7280;
+  --border: #E4E5EA;
+  --icon-border: #E9EBF0;
+  --disabled-bg: #E9E9ED;
+  --disabled-text: #92929C;
+  --success: #15803D;
+  --success-bg: #ECFDF3;
+  --warning: #B45309;
+  --warning-bg: #FFF7E6;
+  --danger: #B91C1C;
+  --danger-bg: #FEF2F2;
+  --info: #2563EB;
+  --info-bg: #EFF6FF;
+  --neutral-status: #6B7280;
+  --neutral-status-bg: #F3F4F6;
+  --premium: #92620A;
+  --premium-bg: #FFF5D6;
+  --radius-button: 6px;
+  --radius-input: 6px;
+  --radius-card: 10px;
+  --radius-modal: 12px;
+  --radius-icon-frame: 10px;
+  --container: 1280px;
+  --duration-ui: 180ms;
+
+  --brand: var(--theme-primary);
+  /* Compatibility aliases  ------------------------------------------------ */
+  --paper: #ffffff;
+  --paper-raised: #ffffff;
+  --paper-sunken: #f6f7f9;
+  --paper-inverse: #1d1a4e;
 
   /* --- Colour: ink ------------------------------------------------------ */
-  --ink: #12211d;
-  --ink-soft: #2b3f38;
-  --ink-muted: #5b6b64;
-  --ink-faint: #8a968f;
-  --ink-inverse: #f7f4ec;
+  --ink: #111111;
+  --ink-soft: #303144;
+  --ink-muted: #596071;
+  --ink-faint: #636878;
+  --ink-inverse: #ffffff;
 
   /* --- Colour: brand ---------------------------------------------------- */
-  --emerald: #1f6f5c;
-  --emerald-deep: #175446;
-  --emerald-tint: #e4efe9;
-  --sand: #c9a24a;
-  --sand-tint: #f6eeda;
-  --berry: #8d3f5b;
-  --berry-tint: #f4e6ec;
+  --emerald: var(--brand);
+  --emerald-deep: #302b6b;
+  --emerald-tint: #efeef7;
+  --sand: #92620a;
+  --sand-tint: #fff5d6;
+  --berry: #b91c1c;
+  --berry-tint: #fef2f2;
 
   /* --- Colour: lines & states ------------------------------------------- */
-  --line: #e3ded3;
-  --line-strong: #cdc6b7;
+  --line: #e4e5ea;
+  --line-strong: #c9cbd4;
   --line-inverse: rgba(247, 244, 236, 0.16);
-  --success: #1f6f5c;
-  --warning: #a4661a;
-  --danger: #a33b32;
-  --info: #2f5f86;
+
+
+
+
 
   /* --- Elevation -------------------------------------------------------- */
-  --shadow-xs: 0 1px 2px rgba(18, 33, 29, 0.06);
-  --shadow-sm: 0 2px 8px rgba(18, 33, 29, 0.07);
-  --shadow-md: 0 10px 26px -12px rgba(18, 33, 29, 0.22);
-  --shadow-lg: 0 26px 60px -28px rgba(18, 33, 29, 0.32);
-  --shadow-focus: 0 0 0 3px rgba(31, 111, 92, 0.32);
+  --shadow-xs: 0 1px 2px rgba(29, 26, 78, 0.06);
+  --shadow-sm: 0 2px 8px rgba(29, 26, 78, 0.07);
+  --shadow-md: 0 10px 26px -12px rgba(29, 26, 78, 0.22);
+  --shadow-lg: 0 26px 60px -28px rgba(29, 26, 78, 0.32);
+  --shadow-focus: 0 0 0 3px rgba(29, 26, 78, 0.32);
 
   /* --- Radius ----------------------------------------------------------- */
   --r-xs: 4px;
   --r-sm: 6px;
   --r-md: 10px;
-  --r-lg: 14px;
+  --r-lg: 10px;
   --r-pill: 999px;
 
   /* --- Spacing scale (4 → 64) ------------------------------------------ */
@@ -63,8 +101,7 @@
   /* --- Typography ------------------------------------------------------- */
   --font-ui: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue",
     Arial, sans-serif;
-  --font-display: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia,
-    "Times New Roman", serif;
+  --font-display: var(--font-ui);
 
   --fs-xs: 0.75rem;
   --fs-sm: 0.8125rem;
@@ -84,7 +121,7 @@
   --tracking-tight: -0.015em;
 
   /* --- Layout ----------------------------------------------------------- */
-  --container: 1200px;
+
   --container-narrow: 840px;
   --gutter: clamp(1rem, 0.6rem + 1.6vw, 2rem);
   --header-h: 68px;
@@ -95,21 +132,9 @@
   --dur-base: 220ms;
   --dur-slow: 380ms;
 
-  /* --- Gradients / sheen ------------------------------------------------ */
-  --sheen: linear-gradient(
-    180deg,
-    rgba(255, 255, 255, 0.22) 0%,
-    rgba(255, 255, 255, 0) 58%
-  );
-  --scrim: linear-gradient(
-    180deg,
-    rgba(18, 33, 29, 0.72) 0%,
-    rgba(18, 33, 29, 0.45) 45%,
-    rgba(18, 33, 29, 0.78) 100%
-  );
+  --sheen: none;
 }
 
-/* Density variant used by the admin application (not yet mounted at M0). */
 :root[data-density="compact"] {
   --s-4: 0.75rem;
   --s-5: 1.125rem;

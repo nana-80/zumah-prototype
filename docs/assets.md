@@ -1,3 +1,13 @@
+# Directory imagery, 12 December 2026
+
+The current catalogue manifest is [listing-photos.json](listing-photos.json). All 60 listings across 17 categories have local primary images. There are 51 generated WebP primaries and nine retained client photographs. The original client upload paths and dimensions remain in assets-photos.json. The new illustrations depict services, not actual provider identities or proof of work.
+
+Generated service tiles are 400 by 400 pixels from six editorial image sheets. They favour fast card loads and can appear softer on large displays. The 1200-pixel-wide hero-installer.webp is a separate generation. The four other generated WebPs are plumber, designer, electrician and chef for authentication and supplemental galleries. Category tiles reuse a corresponding published listing. No runtime image service is used.
+
+The raw seed keeps the original 12 image assignments for compatibility with historical checks. photos.js supplies presentation URLs to store reads, listing cards, gallery, preview and media. It recognises known seed IDs with empty arrays or the original primary. User images take priority. The artwork fallback remains for new records without images. The manifest lists additional illustrative gallery images separately so they do not become uploads.
+
+## Original catalogue notes
+
 /* ==========================================================================
    Zumah — assets record
    Every non-generated file that ships with the prototype, where it came from,

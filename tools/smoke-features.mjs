@@ -46,6 +46,19 @@ const assistant = await import('../app/assets/js/assistant.js');
 
 console.log('content');
 const seed = seedMod.buildSeed();
+const { existsSync } = await import('node:fs');
+const { presentationImages, galleryImages } = await import('../app/assets/js/photos.js');
+check('approved navy is the fresh default', seed.settings.admin.appearance.brandColor === '#1D1A4E');
+check('every seed has locally shipped directory photos', seed.listings.every(item => {
+  const images = galleryImages(item);
+  return images.length && images.every(src =>
+    src.startsWith('assets/images/photos/') && existsSync(new URL('../app/' + src, import.meta.url))
+  );
+}));
+const custom = { ...seed.listings[0], images: ['uploads/custom.jpg', 'uploads/second.jpg'] };
+check('custom galleries take priority', galleryImages(custom) === custom.images);
+check('unrecognised listings retain the artwork fallback', !presentationImages({id:'custom'}).length);
+
 check('60 listings in the seed', seed.listings.length === 60);
 check('17 categories', seed.categories.length === 17);
 check('real provider present', seed.providers.some((p) => p.name === 'Power Mark Electrical Services'));

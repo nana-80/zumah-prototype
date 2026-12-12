@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Zumah — mock authentication and capability checks
+   Zumah, mock authentication and capability checks
    Deliberately NOT security: the password is compared in the browser and the
    session is a localStorage stamp. Production needs server-side auth, password
    hashing, HttpOnly cookies and CSRF protection. Stated in the README.
@@ -77,6 +77,11 @@ function writeSession(session) {
   }
   cached = session;
   window.dispatchEvent(new CustomEvent('zumah:session', { detail: session }));
+}
+
+// Another tab changed the shared stamp. Refresh without emitting a write.
+export function refreshSession() {
+  cached = readSession();
 }
 
 /** Raw session stamp (userId + role + sign-in time) or null. */

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Zumah — demo map
+   Zumah, demo map
    A deliberately illustrative SVG map of Ghana: coastline, borders, Lake
    Volta, area labels and listing markers. No tiles, no network, no key, no
    real location permission. Pan, zoom, clustering, marker ⇄ result sync and a
@@ -24,7 +24,7 @@ const VIEW_HEIGHT = 1000;
 const MIN_ZOOM = 1;
 const MAX_ZOOM = 6;
 
-/* Coarse coastline + borders — recognisably Ghana, explicitly illustrative. */
+/* Coarse coastline + borders, recognisably Ghana, explicitly illustrative. */
 const OUTLINE = [
   [-3.24, 5.09], [-3.06, 5.02], [-2.94, 4.94], [-2.79, 4.98], [-2.62, 5.05],
   [-2.42, 5.06], [-2.2, 5.07], [-1.95, 5.02], [-1.75, 5.05], [-1.55, 5.1],
@@ -110,25 +110,25 @@ export function createMap(config = {}) {
           aria-label="Illustrative map of Ghana with ${state.markers.length} service listings">
           <defs>
             <linearGradient id="map-land" x1="0" y1="0" x2="0.4" y2="1">
-              <stop offset="0" stop-color="#e5ddc9"/>
-              <stop offset="1" stop-color="#cfc4a7"/>
+              <stop offset="0" stop-color="#F6F7F9"/>
+              <stop offset="1" stop-color="#E4E5EA"/>
             </linearGradient>
             <pattern id="map-grid" width="36" height="36" patternUnits="userSpaceOnUse">
-              <path d="M36 0V36H0" fill="none" stroke="#12211d" stroke-opacity="0.06" stroke-width="1"/>
+              <path d="M36 0V36H0" fill="none" stroke="#1D1A4E" stroke-opacity="0.06" stroke-width="1"/>
             </pattern>
           </defs>
           <rect width="${VIEW_WIDTH}" height="${VIEW_HEIGHT}" fill="url(#map-grid)"/>
           <g class="map__world">
             <path class="map__land" d="${pathFromLatLng(OUTLINE)}" fill="url(#map-land)"
-              stroke="#12211d" stroke-opacity="0.5" stroke-width="2.5"/>
-            <path class="map__lake" d="${pathFromLatLng(LAKE_VOLTA)}" fill="#a8c3b8"
-              fill-opacity="0.7" stroke="#12211d" stroke-opacity="0.25" stroke-width="1"/>
+              stroke="#1D1A4E" stroke-opacity="0.5" stroke-width="2.5"/>
+            <path class="map__lake" d="${pathFromLatLng(LAKE_VOLTA)}" fill="#C3D8EC"
+              fill-opacity="0.7" stroke="#1D1A4E" stroke-opacity="0.25" stroke-width="1"/>
             <g class="map__labels"></g>
             <g class="map__ring-layer"></g>
             <g class="map__pins"></g>
           </g>
         </svg>
-        <p class="map__disclaimer">${icon('fa-circle-info')} Demo map — not for navigation</p>
+        <p class="map__disclaimer">${icon('fa-circle-info')} Demo map, not for navigation</p>
       </div>
       <div class="map__controls" role="group" aria-label="Map controls">
         <button class="btn btn--ghost btn--icon" type="button" data-map-zoom="in"
